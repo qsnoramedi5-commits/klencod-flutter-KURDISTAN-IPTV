@@ -7,7 +7,7 @@
     <application
         android:label="KURDISTAN IPTV"
         android:name="${applicationName}"
-        android:icon="@mipmap/ic_launcher"
+        android:icon="@android:drawable/ic_menu_compass"
         android:usesCleartextTraffic="true">
         
         <activity
