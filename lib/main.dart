@@ -26,7 +26,7 @@ const Map<String, String> kChannelLogos = {
   'gali krd': 'https://i.imgur.com/tfutGXs.jpeg',
   'kurdsat news':
       'https://cdn.phototourl.com/member/2026-10-27-7fdb1f79-80ab-4b82-96d6-620c0775a163.jpg',
-  'nuçê tv hd': 'https://i.imgur.com/bAbGwz4.jpeg',
+  'nuce tv hd': 'https://i.imgur.com/bAbGwz4.jpeg',
   'nrt tv hd': 'https://i.imgur.com/kWl12aS.jpeg',
   'channel 8': 'https://i.imgur.com/KctCA5h.jpeg',
   'mmn news tv hd': 'https://i.imgur.com/4rMQG2L.jpeg',
@@ -240,7 +240,9 @@ String? resolveChannelLogo(String channelName) {
   if (cleaned.contains('gali kurdistan')) return kChannelLogos['gali krd'];
   if (cleaned.contains('kurdsat news')) return kChannelLogos['kurdsat news'];
   if (cleaned.contains('kurdsat')) return kChannelLogos['kurdsat tv hd'];
-  if (cleaned.contains('nuçê')) return kChannelLogos['nuçê tv hd'];
+  if (cleaned.contains('nuce') || cleaned.contains('nuçê')) {
+    return kChannelLogos['nuce tv hd'];
+  }
   if (cleaned.contains('nrt')) return kChannelLogos['nrt tv hd'];
   if (cleaned.contains('channel 8')) return kChannelLogos['channel 8'];
   if (cleaned.contains('mmn news')) return kChannelLogos['mmn news tv hd'];
@@ -395,14 +397,14 @@ class ChannelModel {
   String? get logoUrl => resolveChannelLogo(name);
 }
 
-final List<ChannelModel> kChannels = [
-  const ChannelModel(
+const List<ChannelModel> kChannels = [
+  ChannelModel(
     id: 'ku_rudaw_tv',
     name: 'KU | RUDAW TV',
     category: 'News',
     streamUrls: ['https://live.rudaw.net/hls/rudaw-tv/master.m3u8'],
   ),
-  const ChannelModel(
+  ChannelModel(
     id: 'ku_ava_media_tv',
     name: 'KU | AVA MEDIA TV',
     category: 'Kurdish',
@@ -410,19 +412,19 @@ final List<ChannelModel> kChannels = [
       'https://hlspackager.akamaized.net/live/DB/AVA_TV/HLS/AVA_TV.m3u8'
     ],
   ),
-  const ChannelModel(
+  ChannelModel(
     id: 'ku_kurdistan_24_tv',
     name: 'KU | KURDISTAN 24 TV',
     category: 'News',
     streamUrls: ['https://hlspackager.akamaized.net/live/DB/K24/HLS/K24.m3u8'],
   ),
-  const ChannelModel(
+  ChannelModel(
     id: 'ku_speda_tv_hd',
     name: 'KU | SPEDA TV HD',
     category: 'Kurdish',
     streamUrls: ['https://www.speda5.site/upload/images/spedahd.m3u8'],
   ),
-  const ChannelModel(
+  ChannelModel(
     id: 'ku_gali_kurdistan_tv',
     name: 'KU | GALI KURDISTAN TV',
     category: 'Kurdish',
@@ -430,7 +432,7 @@ final List<ChannelModel> kChannels = [
       'https://live.host247.net/gk/gksat/chunklist_w1879482920.m3u8'
     ],
   ),
-  const ChannelModel(
+  ChannelModel(
     id: 'ku_kurdsat_news_tv',
     name: 'KU | KURDSAT NEWS TV',
     category: 'News',
@@ -438,13 +440,13 @@ final List<ChannelModel> kChannels = [
       'https://hlspackager.akamaized.net/live/DB/KURDSAT_NEWS/HLS/KURDSAT_NEWS.m3u8'
     ],
   ),
-  const ChannelModel(
+  ChannelModel(
     id: 'ku_nuce_tv',
-    name: 'KU | NUÇÊ TV',
+    name: 'KU | NUCE TV',
     category: 'Kurdish',
     streamUrls: ['https://hlspackager.akamaized.net/live/DB/NU_TV/HLS/NU_TV.m3u8'],
   ),
-  const ChannelModel(
+  ChannelModel(
     id: 'ku_nrt_tv_hd',
     name: 'KU | NRT TV HD',
     category: 'News',
@@ -452,19 +454,19 @@ final List<ChannelModel> kChannels = [
       'https://hlspackager.akamaized.net/live/DB/NRT_HD/HLS/NRT_HD-avc1_2500000=10002,mp4a_128000=20000.m3u8'
     ],
   ),
-  const ChannelModel(
+  ChannelModel(
     id: 'ku_channel_8',
     name: 'KU | CHANNEL 8',
     category: 'News',
     streamUrls: ['https://live.channel8.com/Channel8-Kurdish/index.m3u8'],
   ),
-  const ChannelModel(
+  ChannelModel(
     id: 'ku_mmn_news_tv',
     name: 'KU | MMN NEWS TV',
     category: 'News',
     streamUrls: ['http://mmn.mypsx.net:1935/live/mmnhdnews/playlist.m3u8'],
   ),
-  const ChannelModel(
+  ChannelModel(
     id: 'ku_afarin_tv_hd',
     name: 'KU | AFARIN TV HD',
     category: 'Kurdish',
@@ -473,7 +475,7 @@ final List<ChannelModel> kChannels = [
       'http://25.mhpro1.xyz/live/zee00457/98063c219806/4591.ts',
     ],
   ),
-  const ChannelModel(
+  ChannelModel(
     id: 'ku_kurdistan_tv_hd',
     name: 'KU | KURDISTAN TV HD',
     category: 'Kurdish',
@@ -481,19 +483,19 @@ final List<ChannelModel> kChannels = [
       'https://5a3ed7a72ed4b.streamlock.net/live/SMIL:myStream.smil/playlist.m3u8'
     ],
   ),
-  const ChannelModel(
+  ChannelModel(
     id: 'ku_shar_tv_hd',
     name: 'KU | SHAR TV HD',
     category: 'Kurdish',
     streamUrls: ['http://avrstream.com:1935/live/SHARTV/playlist.m3u8'],
   ),
-  const ChannelModel(
+  ChannelModel(
     id: 'ku_avar_tv_hd',
     name: 'KU | AVAR TV HD',
     category: 'Kurdish',
     streamUrls: ['https://avr.host247.net/live/AvarTv/playlist.m3u8'],
   ),
-  const ChannelModel(
+  ChannelModel(
     id: 'ku_kurdsat_tv_hd',
     name: 'KU | KURDSAT TV HD',
     category: 'Kurdish',
@@ -501,61 +503,61 @@ final List<ChannelModel> kChannels = [
       'https://hlspackager.akamaized.net/live/DB/KURDSAT_HD/HLS/KURDSAT_HD.m3u8'
     ],
   ),
-  const ChannelModel(
+  ChannelModel(
     id: 'ku_welat_tv_hd',
     name: 'KU | WELAT TV HD',
     category: 'Kurdish',
     streamUrls: ['https://stream.badinan.xyz/welat/tv/playlist.m3u8'],
   ),
-  const ChannelModel(
+  ChannelModel(
     id: 'ku_bask_tv_hd',
     name: 'KU | BASK TV HD',
     category: 'Kurdish',
     streamUrls: ['http://baskhd.ddns.net:40/live/baskhd/playlist.m3u8'],
   ),
-  const ChannelModel(
+  ChannelModel(
     id: 'ku_euro_kurd_tv',
     name: 'KU | EURO KURD TV',
     category: 'Kurdish',
     streamUrls: ['http://baskhd.ddns.net:40/live/Eurokurd/index.m3u8'],
   ),
-  const ChannelModel(
+  ChannelModel(
     id: 'ku_gk_plus_tv_hd',
     name: 'KU | GK+ TV HD',
     category: 'Kurdish',
     streamUrls: ['https://live.host247.net/gk/gkplus/playlist.m3u8'],
   ),
-  const ChannelModel(
+  ChannelModel(
     id: 'ku_peshang_tv_hd',
     name: 'KU | PESHANG TV HD',
     category: 'Kurdish',
     streamUrls: ['https://stream.forcaroo.com/stream/hls/desktop.m3u8'],
   ),
-  const ChannelModel(
+  ChannelModel(
     id: 'ku_red_tv_hd',
     name: 'KU | RED TV HD',
     category: 'Kurdish',
     streamUrls: ['http://avrstream.com:1935/live/REDTV/playlist.m3u8'],
   ),
-  const ChannelModel(
+  ChannelModel(
     id: 'ku_kurd7_tv_hd',
     name: 'KU | KURD7 TV HD',
     category: 'Kurdish',
     streamUrls: ['http://avrstream.com:1935/live/Kurd7HD/playlist.m3u8'],
   ),
-  const ChannelModel(
+  ChannelModel(
     id: 'ku_homzhyar_tv_hd',
     name: 'KU | HOMZHYAR TV HD',
     category: 'Kurdish',
     streamUrls: ['http://avrstream.com:1935/live/HormzyarHD/playlist.m3u8'],
   ),
-  const ChannelModel(
+  ChannelModel(
     id: 'ku_gewher_tv_hd',
     name: 'KU | GEWHER TV HD',
     category: 'Kurdish',
     streamUrls: ['https://cdn.karwan.tv/gewher-tv/index.m3u8'],
   ),
-  const ChannelModel(
+  ChannelModel(
     id: 'ku_waar_tv_hd',
     name: 'KU | WAAR TV HD',
     category: 'Kurdish',
@@ -563,13 +565,13 @@ final List<ChannelModel> kChannels = [
       'https://live.kwikmotion.com/waarmedialive/waarmedia.smil/playlist.m3u8'
     ],
   ),
-  const ChannelModel(
+  ChannelModel(
     id: 'ku_ava_family_tv',
     name: 'KU | AVA FAMILY TV',
     category: 'Kurdish',
     streamUrls: ['https://familyhls.avatv.live/hls/stream.m3u8'],
   ),
-  const ChannelModel(
+  ChannelModel(
     id: 'ku_khak_tv_hd',
     name: 'KU | KHAK TV HD',
     category: 'Kurdish',
@@ -577,7 +579,7 @@ final List<ChannelModel> kChannels = [
       'http://bblserver.ddns.net:1935/stream/khakhd/tracks-v1a1/mono.m3u8'
     ],
   ),
-  const ChannelModel(
+  ChannelModel(
     id: 'ku_payam_tv_hd',
     name: 'KU | PAYAM TV HD',
     category: 'Kurdish',
@@ -585,19 +587,19 @@ final List<ChannelModel> kChannels = [
       'https://media2.streambrothers.com:1936/8218/8218/playlist.m3u8'
     ],
   ),
-  const ChannelModel(
+  ChannelModel(
     id: 'ku_4kurd_tv_hd',
     name: 'KU | 4KURD TV HD',
     category: 'Kurdish',
     streamUrls: ['https://4kuhls.persiana.live/hls/stream.m3u8'],
   ),
-  const ChannelModel(
+  ChannelModel(
     id: 'ku_can_tv_hd',
     name: 'KU | CAN TV HD',
     category: 'Kurdish',
     streamUrls: ['https://livetv.canbroadcast.com:7443/canlican/tv.m3u8'],
   ),
-  const ChannelModel(
+  ChannelModel(
     id: 'ku_cira_tv_hd',
     name: 'KU | CIRA TV HD',
     category: 'Kurdish',
@@ -605,19 +607,19 @@ final List<ChannelModel> kChannels = [
       'https://hlspackager.akamaized.net/live/DB/CIRA_TV/HLS/CIRA_TV.m3u8'
     ],
   ),
-  const ChannelModel(
+  ChannelModel(
     id: 'ku_jin_tv_hd',
     name: 'KU | JIN TV HD',
     category: 'Kurdish',
     streamUrls: ['https://live.jintv.org/medialive/jintv.m3u8'],
   ),
-  const ChannelModel(
+  ChannelModel(
     id: 'ku_kurd_channel_tv',
     name: 'KU | KURD CHANNEL TV',
     category: 'Kurdish',
     streamUrls: ['https://kurdchhls.wns.live/hls/stream.m3u8'],
   ),
-  const ChannelModel(
+  ChannelModel(
     id: 'ku_mmn_documentary_tv',
     name: 'KU | MMN DOCUMENTARY TV',
     category: 'Documentary & Edu',
@@ -625,31 +627,31 @@ final List<ChannelModel> kChannels = [
       'http://mmn.mypsx.net:1935/live/mmnhddocumentary/playlist.m3u8'
     ],
   ),
-  const ChannelModel(
+  ChannelModel(
     id: 'ku_shna_tv_hd',
     name: 'KU | SHNA TV HD',
     category: 'Kurdish',
     streamUrls: ['http://shnatv.ddns.net:1935/live/shnatv/playlist.m3u8'],
   ),
-  const ChannelModel(
+  ChannelModel(
     id: 'ku_mix_tv_hd',
     name: 'KU | MIX TV HD',
     category: 'Kurdish',
     streamUrls: ['http://avrstream.com:1935/live/Mix-kurdy/playlist.m3u8'],
   ),
-  const ChannelModel(
+  ChannelModel(
     id: 'ku_naqshi_media_tv',
     name: 'KU | NAQSHI MEDIA TV',
     category: 'Kurdish',
     streamUrls: ['http://naqshi-media.com:1935/live/NaqshiMedia/playlist.m3u8'],
   ),
-  const ChannelModel(
+  ChannelModel(
     id: 'ku_rehber_tv_hd',
     name: 'KU | REHBER TV HD',
     category: 'Kurdish',
     streamUrls: ['https://cdn4.yayin.com.tr/rehbertv/tracks-v1a1/mono.m3u8'],
   ),
-  const ChannelModel(
+  ChannelModel(
     id: 'ku_soran_entertaiment_tv',
     name: 'KU | SORAN ENTERTAIMENT TV',
     category: 'Kurdish',
@@ -657,49 +659,49 @@ final List<ChannelModel> kChannels = [
       'http://avrstream.com:1935/live/SoranEntertainment/playlist.m3u8'
     ],
   ),
-  const ChannelModel(
+  ChannelModel(
     id: 'ku_baha_tv_hd',
     name: 'KU | BAHA TV HD',
     category: 'Kurdish',
     streamUrls: ['http://baskhd.ddns.net:40/live/baskhd/yusfstore.m3u8'],
   ),
-  const ChannelModel(
+  ChannelModel(
     id: 'ku_sada_tv_hd',
     name: 'KU | SADA TV HD',
     category: 'Kurdish',
     streamUrls: ['http://sada-hd.ddns.net:40/live/sadatv/index.m3u8'],
   ),
-  const ChannelModel(
+  ChannelModel(
     id: 'ku_barin_movies_tv',
     name: 'KU | BARIN MOVIES TV',
     category: 'Movies & Series',
     streamUrls: ['https://cdn.karwan.tv/barin-movies/index.m3u8'],
   ),
-  const ChannelModel(
+  ChannelModel(
     id: 'ku_barin_family_tv',
     name: 'KU | BARIN FAMILY TV',
     category: 'Movies & Series',
     streamUrls: ['http://baskhd.ddns.net:40/live/BarinfamilyHD/mono.m3u8'],
   ),
-  const ChannelModel(
+  ChannelModel(
     id: 'ku_new_family_tv',
     name: 'KU | NEW FAMILY TV',
     category: 'Movies & Series',
     streamUrls: ['https://cdn.karwan.tv/bnar-family/index.m3u8'],
   ),
-  const ChannelModel(
+  ChannelModel(
     id: 'ku_new_movies_tv',
     name: 'KU | NEW MOVIES TV',
     category: 'Movies & Series',
     streamUrls: ['https://cdn.karwan.tv/bnar-movies/index.m3u8'],
   ),
-  const ChannelModel(
+  ChannelModel(
     id: 'ku_new_action_tv',
     name: 'KU | NEW ACTION TV',
     category: 'Movies & Series',
     streamUrls: ['https://cdn.karwan.tv/bnar-action/index.m3u8'],
   ),
-  const ChannelModel(
+  ChannelModel(
     id: 'ku_zhin_film_tv',
     name: 'KU | ZHIN FILM TV',
     category: 'Movies & Series',
@@ -707,55 +709,55 @@ final List<ChannelModel> kChannels = [
       'https://183.bozztv.com/giatv/giatv-zhintv/zhintv/playlist.m3u8'
     ],
   ),
-  const ChannelModel(
+  ChannelModel(
     id: 'ku_mmn_art_tv',
     name: 'KU | MMN ART TV',
     category: 'Movies & Series',
     streamUrls: ['http://mmn.mypsx.net:1935/live/mmnhdmovies/playlist.m3u8'],
   ),
-  const ChannelModel(
+  ChannelModel(
     id: 'ku_mmn_action_tv',
     name: 'KU | MMN ACTION TV',
     category: 'Movies & Series',
     streamUrls: ['http://mmn.mypsx.net:1935/live/mmnhdaction/playlist.m3u8'],
   ),
-  const ChannelModel(
+  ChannelModel(
     id: 'ku_speda_drama_tv',
     name: 'KU | SPEDA DRAMA TV',
     category: 'Movies & Series',
     streamUrls: ['https://www.speda2.site/upload/images/spedadrama.m3u8'],
   ),
-  const ChannelModel(
+  ChannelModel(
     id: 'ku_zarok_tv_kurmanji',
     name: 'KU | ZAROK TV KURMANJI',
     category: 'Kids',
     streamUrls: ['https://zindikurmanci.zaroktv.com.tr/hls/stream.m3u8'],
   ),
-  const ChannelModel(
+  ChannelModel(
     id: 'ku_zarok_tv_hd',
     name: 'KU | ZAROK TV HD',
     category: 'Kids',
     streamUrls: ['https://zindisorani.zaroktv.com.tr/hls/0/stream.m3u8'],
   ),
-  const ChannelModel(
+  ChannelModel(
     id: 'ku_gewher_kids_tv',
     name: 'KU | GEWHER KIDS TV',
     category: 'Kids',
     streamUrls: ['https://cdn.karwan.tv/gewher-kids/index.m3u8'],
   ),
-  const ChannelModel(
+  ChannelModel(
     id: 'ku_kidco_tv_hd',
     name: 'KU | KIDCO TV HD',
     category: 'Kids',
     streamUrls: ['http://avrstream.com:1935/live/kidcohd/playlist.m3u8'],
   ),
-  const ChannelModel(
+  ChannelModel(
     id: 'ku_zoomoo_tv_hd',
     name: 'KU | ZOOMOO TV HD',
     category: 'Kids',
     streamUrls: ['https://zoomoo-samsungau.amagi.tv/playlist.m3u8'],
   ),
-  const ChannelModel(
+  ChannelModel(
     id: 'ku_tom_and_jerry_tv',
     name: 'KU | TOM AND JERRY TV',
     category: 'Kids',
@@ -763,19 +765,19 @@ final List<ChannelModel> kChannels = [
       'https://live20.bozztv.com/giatvplayout7/giatv-208314/playlist.m3u8'
     ],
   ),
-  const ChannelModel(
+  ChannelModel(
     id: 'ku_ryan_and_freinds_tv',
     name: 'KU | RYAN AND FREINDS TV',
     category: 'Kids',
     streamUrls: ['https://ryanandfriends-samsungau.amagi.tv/playlist.m3u8'],
   ),
-  const ChannelModel(
+  ChannelModel(
     id: 'ku_abc_kids_tv',
     name: 'KU | ABC KIDS TV',
     category: 'Kids',
     streamUrls: ['https://c.mjh.nz/abc-kids.m3u8'],
   ),
-  const ChannelModel(
+  ChannelModel(
     id: 'ku_baby_shark_tv',
     name: 'KU | BABY SHARK TV',
     category: 'Kids',
@@ -783,7 +785,7 @@ final List<ChannelModel> kChannels = [
       'https://c0c65b821b3542c3a4dca92702f59944.mediatailor.us-east-1.amazonaws.com/v1/master/04fd913bb278d8775298c26fdca9d9841f37601f/RakutenTV-eu_BabySharkTV/playlist.m3u8'
     ],
   ),
-  const ChannelModel(
+  ChannelModel(
     id: 'ku_maraya_kids_tv',
     name: 'KU | MARAYA KIDS TV',
     category: 'Kids',
@@ -791,7 +793,7 @@ final List<ChannelModel> kChannels = [
       'https://live.kwikmotion.com/smckidslive/tjkids1.smil/smckidspublish/tjkids1_source/chunks.m3u8'
     ],
   ),
-  const ChannelModel(
+  ChannelModel(
     id: 'ku_bangawaz_tv_hd',
     name: 'KU | BANGAWAZ TV HD',
     category: 'Islam',
@@ -799,49 +801,49 @@ final List<ChannelModel> kChannels = [
       'http://m3u.drm-26.com:80/live/Mkdtv1_061261/4STJysUc/129958.m3u8'
     ],
   ),
-  const ChannelModel(
+  ChannelModel(
     id: 'ku_amozhgari_tv_hd',
     name: 'KU | AMOZHGARI TV HD',
     category: 'Islam',
     streamUrls: ['https://app-live.org/live/3268334b/index.m3u8'],
   ),
-  const ChannelModel(
+  ChannelModel(
     id: 'ku_academy_amozhgari_tv',
     name: 'KU | ACADEMY AMOZHGARI TV',
     category: 'Islam',
     streamUrls: ['https://app-live.org/live/a267c1b3/index.m3u8'],
   ),
-  const ChannelModel(
+  ChannelModel(
     id: 'ku_eman_tv_hd',
     name: 'KU | EMAN TV HD',
     category: 'Islam',
     streamUrls: ['https://avr.host247.net/live/emantv/playlist.m3u8'],
   ),
-  const ChannelModel(
+  ChannelModel(
     id: 'ku_farmooda_tv_hd',
     name: 'KU | FARMOODA TV HD',
     category: 'Islam',
     streamUrls: ['https://avr.host247.net/live/FarmodaTV/playlist.m3u8'],
   ),
-  const ChannelModel(
+  ChannelModel(
     id: 'ku_walla_quran_tv',
     name: 'KU | WALLA QURAN TV',
     category: 'Islam',
     streamUrls: ['http://cdn.karwan.tv/WALAQURAN/index.m3u8'],
   ),
-  const ChannelModel(
+  ChannelModel(
     id: 'ku_imk_tv_hd',
     name: 'KU | IMK TV HD',
     category: 'Islam',
     streamUrls: ['http://imkhd.ddns.net:1935/live/imkhd/playlist.m3u8'],
   ),
-  const ChannelModel(
+  ChannelModel(
     id: 'ku_imk_quran_tv',
     name: 'KU | IMK QURAN TV',
     category: 'Islam',
     streamUrls: ['http://avrstream.com:1935/live/IMKQURANHD/playlist.m3u8'],
   ),
-  const ChannelModel(
+  ChannelModel(
     id: 'ku_spi_quran_tv',
     name: 'KU | SPI QURAN TV',
     category: 'Islam',
@@ -849,31 +851,31 @@ final List<ChannelModel> kChannels = [
       'https://183.bozztv.com/giatv/giatv-spi_quran_hd/spi_quran_hd/playlist.m3u8'
     ],
   ),
-  const ChannelModel(
+  ChannelModel(
     id: 'ku_mmn_quran_tv',
     name: 'KU | MMN QURAN TV',
     category: 'Islam',
     streamUrls: ['http://mmn.mypsx.net:1935/live/mmnhdquran/playlist.m3u8'],
   ),
-  const ChannelModel(
+  ChannelModel(
     id: 'ku_ashti_quran_tv',
     name: 'KU | ASHTI QURAN TV',
     category: 'Islam',
     streamUrls: ['http://avrstream.com:1935/live/AshtiTV/playlist.m3u8'],
   ),
-  const ChannelModel(
+  ChannelModel(
     id: 'ku_mihrab_tv_hd',
     name: 'KU | MIHRAB TV HD',
     category: 'Islam',
     streamUrls: ['http://baskhd.ddns.net:40/live/MihrabTV/playlist.m3u8'],
   ),
-  const ChannelModel(
+  ChannelModel(
     id: 'ku_mihrab_fm_hd',
     name: 'KU | MIHRAB FM HD',
     category: 'Islam',
     streamUrls: ['http://bblserver.ddns.net:1935/live/mihrabfm/playlist.m3u8'],
   ),
-  const ChannelModel(
+  ChannelModel(
     id: 'ku_soz_quran_tv',
     name: 'KU | SOZ QURAN TV',
     category: 'Islam',
@@ -881,7 +883,7 @@ final List<ChannelModel> kChannels = [
       'http://live20.bozztv.com/giatv/giatv-sozquran/sozquran/chunks.m3u8'
     ],
   ),
-  const ChannelModel(
+  ChannelModel(
     id: 'ku_soz_tv_hd',
     name: 'KU | SOZ TV HD',
     category: 'Islam',
@@ -889,13 +891,13 @@ final List<ChannelModel> kChannels = [
       'https://live20.bozztv.com/giatv/giatv-sozetv/sozetv/chunks.m3u8'
     ],
   ),
-  const ChannelModel(
+  ChannelModel(
     id: 'ku_rawshan_tv_hd',
     name: 'KU | RAWSHAN TV HD',
     category: 'Islam',
     streamUrls: ['http://rawshan.ddns.net:1935/live/rawshantv/playlist.m3u8'],
   ),
-  const ChannelModel(
+  ChannelModel(
     id: 'ku_saudi_quran_tv',
     name: 'KU | SAUDI QURAN TV',
     category: 'Islam',
@@ -904,7 +906,7 @@ final List<ChannelModel> kChannels = [
       'https://win.holol.com/live/quran/playlist.m3u8',
     ],
   ),
-  const ChannelModel(
+  ChannelModel(
     id: 'ku_saudi_sunnah_tv',
     name: 'KU | SAUDI SUNNAH TV',
     category: 'Islam',
@@ -913,7 +915,7 @@ final List<ChannelModel> kChannels = [
       'https://win.holol.com/live/sunnah/playlist.m3u8',
     ],
   ),
-  const ChannelModel(
+  ChannelModel(
     id: 'ku_makkah_tv',
     name: 'KU | makkah tv',
     category: 'Islam',
@@ -921,7 +923,7 @@ final List<ChannelModel> kChannels = [
       'https://media2.streambrothers.com:1936/8122/8122/playlist.m3u8'
     ],
   ),
-  const ChannelModel(
+  ChannelModel(
     id: 'ku_ksa_quran_radio',
     name: 'KU | KSA QURAN RADIO',
     category: 'Islam',
@@ -929,19 +931,19 @@ final List<ChannelModel> kChannels = [
       'https://live.kwikmotion.com/sbrksaquranradiolive/srpksaquranradio/playlist.m3u8'
     ],
   ),
-  const ChannelModel(
+  ChannelModel(
     id: 'ku_gewher_sport_tv',
     name: 'KU | GEWHER SPORT TV',
     category: 'Sports',
     streamUrls: ['https://cdn.karwan.tv/gewher-sport/index.m3u8'],
   ),
-  const ChannelModel(
+  ChannelModel(
     id: 'ku_mmn_sport_tv',
     name: 'KU | MMN SPORT TV',
     category: 'Sports',
     streamUrls: ['http://mmn.mypsx.net:1935/live/mmnhdsport/playlist.m3u8'],
   ),
-  const ChannelModel(
+  ChannelModel(
     id: 'ar_qatar_tv_hd',
     name: 'AR | QATAR TV HD',
     category: 'International',
@@ -949,7 +951,7 @@ final List<ChannelModel> kChannels = [
       'https://qatartv.akamaized.net/hls/live/20000609/qtv1/master.m3u8'
     ],
   ),
-  const ChannelModel(
+  ChannelModel(
     id: 'ar_qatar_tv_2',
     name: 'AR | QATAR TV 2',
     category: 'International',
@@ -957,7 +959,7 @@ final List<ChannelModel> kChannels = [
       'https://qatartv.akamaized.net/hls/live/20000611/qtv2/master.m3u8'
     ],
   ),
-  const ChannelModel(
+  ChannelModel(
     id: 'ar_watan_tv_hd',
     name: 'AR | WATAN TV HD',
     category: 'International',
@@ -965,7 +967,7 @@ final List<ChannelModel> kChannels = [
       'https://rp.tactivemedia.com/watantv_source/live/playlist.m3u8'
     ],
   ),
-  const ChannelModel(
+  ChannelModel(
     id: 'ar_zagros_24_tv_hd',
     name: 'AR | ZAGROS 24 TV HD',
     category: 'News',
@@ -973,13 +975,13 @@ final List<ChannelModel> kChannels = [
       'https://hlspackager.akamaized.net/live/DB/ZAGROS_24/HLS/ZAGROS_24.m3u8'
     ],
   ),
-  const ChannelModel(
+  ChannelModel(
     id: 'ar_alghad_tv_hd',
     name: 'AR | ALGHAD TV HD',
     category: 'News',
     streamUrls: ['https://eazyvwqssi.erbvr.com/alghadtv/alghadtv.m3u8'],
   ),
-  const ChannelModel(
+  ChannelModel(
     id: 'ar_al_arabia_news',
     name: 'AR | AL ARABIA NEWS',
     category: 'News',
@@ -987,7 +989,7 @@ final List<ChannelModel> kChannels = [
       'https://live.kwikmotion.com/alaraby1live/alaraby_abr/playlist.m3u8'
     ],
   ),
-  const ChannelModel(
+  ChannelModel(
     id: 'ku_parwardayi_slemani_tv',
     name: 'KU | PARWARDAYI SLEMANI TV',
     category: 'Documentary & Edu',
@@ -995,13 +997,13 @@ final List<ChannelModel> kChannels = [
       'https://183.bozztv.com/giatv/giatv-parwardasuli/parwardasuli/playlist.m3u8'
     ],
   ),
-  const ChannelModel(
+  ChannelModel(
     id: 'ku_parwardayi_duhok_tv',
     name: 'KU | PARWARDAYI DUHOK TV',
     category: 'Documentary & Edu',
     streamUrls: ['http://25.mhpro1.xyz/live/zee00457/98063c219806/212763.ts'],
   ),
-  const ChannelModel(
+  ChannelModel(
     id: 'ar_bbc_earth_tv',
     name: 'AR | BBC EARTH TV',
     category: 'Documentary & Edu',
@@ -1009,7 +1011,7 @@ final List<ChannelModel> kChannels = [
       'https://amg00793-amg00793c6-xumo-us-2669.playouts.now.amagi.tv/BBCStudios-BBCEarthA-hls/playlist.m3u8'
     ],
   ),
-  const ChannelModel(
+  ChannelModel(
     id: 'ar_spacetoon_tv_hd',
     name: 'AR | SPACETOON TV HD',
     category: 'Kids',
@@ -1017,43 +1019,43 @@ final List<ChannelModel> kChannels = [
       'https://live-uae-next.spacetoongo.com/ST_MENA_NEXT/hls/r9p2hjipmw2kl.m3u8'
     ],
   ),
-  const ChannelModel(
+  ChannelModel(
     id: 'ku_trt_1_tv',
     name: 'KU | TRT 1 TV',
     category: 'International',
     streamUrls: ['https://tv-trt1.medya.trt.com.tr/master.m3u8'],
   ),
-  const ChannelModel(
+  ChannelModel(
     id: 'ku_trt_news_haber_tv',
     name: 'KU | TRT NEWS/HABER TV',
     category: 'News',
     streamUrls: ['https://tv-trthaber.medya.trt.com.tr/master.m3u8'],
   ),
-  const ChannelModel(
+  ChannelModel(
     id: 'ku_trt_music_tv',
     name: 'KU | TRT MUSIC TV',
     category: 'International',
     streamUrls: ['https://tv-trtmuzik.medya.trt.com.tr/master.m3u8'],
   ),
-  const ChannelModel(
+  ChannelModel(
     id: 'ku_trt_kurdi_tv',
     name: 'KU | TRT KURDI TV',
     category: 'Kurdish',
     streamUrls: ['https://tv-trtkurdi.medya.trt.com.tr/master.m3u8'],
   ),
-  const ChannelModel(
+  ChannelModel(
     id: 'ku_trt_arabic_tv',
     name: 'KU | TRT ARABIC TV',
     category: 'International',
     streamUrls: ['https://tv-trtarabi.medya.trt.com.tr/master.m3u8'],
   ),
-  const ChannelModel(
+  ChannelModel(
     id: 'ku_sky_news_tv',
     name: 'KU | SKY NEWS TV',
     category: 'News',
     streamUrls: ['https://stream.skynewsarabia.com/hls/sna.m3u8'],
   ),
-  const ChannelModel(
+  ChannelModel(
     id: 'ku_action_hollywood_tv',
     name: 'KU | ACTION HOLLYWOOD TV',
     category: 'Movies & Series',
@@ -1061,7 +1063,7 @@ final List<ChannelModel> kChannels = [
       'https://cdn-apse1-prod.tsv2.amagi.tv/linear/amg01076-lightningintern-actionhollywood-samsungnz/playlist.m3u8'
     ],
   ),
-  const ChannelModel(
+  ChannelModel(
     id: 'ku_cnn_tv_hd',
     name: 'KU | CNN TV HD',
     category: 'News',
@@ -1069,7 +1071,7 @@ final List<ChannelModel> kChannels = [
       'https://turnerlive.warnermediacdn.com/hls/live/586495/cnngo/cnn_slate/VIDEO_0_3564000.m3u8'
     ],
   ),
-  const ChannelModel(
+  ChannelModel(
     id: 'ku_netflix_action_hd',
     name: 'KU | NETFLIX ACTION HD',
     category: 'Movies & Series',
@@ -1077,7 +1079,7 @@ final List<ChannelModel> kChannels = [
       'http://vip2.sharkhost.xyz:80/live/9143315182/7352465335/487989.m3u8'
     ],
   ),
-  const ChannelModel(
+  ChannelModel(
     id: 'ku_netflix_action_2_hd',
     name: 'KU | NETFLIX ACTION 2 HD',
     category: 'Movies & Series',
@@ -1085,7 +1087,7 @@ final List<ChannelModel> kChannels = [
       'http://vip2.sharkhost.xyz:80/live/9143315182/7352465335/487986.m3u8'
     ],
   ),
-  const ChannelModel(
+  ChannelModel(
     id: 'ku_netflix_action_3_hd',
     name: 'KU | NETFLIX ACTION 3 HD',
     category: 'Movies & Series',
@@ -1093,7 +1095,7 @@ final List<ChannelModel> kChannels = [
       'http://vip2.sharkhost.xyz:80/live/9143315182/7352465335/487985.m3u8'
     ],
   ),
-  const ChannelModel(
+  ChannelModel(
     id: 'ku_netflix_anime_hd',
     name: 'KU | NETFLIX ANIME HD',
     category: 'Movies & Series',
@@ -1101,7 +1103,7 @@ final List<ChannelModel> kChannels = [
       'http://vip2.sharkhost.xyz:80/live/9143315182/7352465335/488002.m3u8'
     ],
   ),
-  const ChannelModel(
+  ChannelModel(
     id: 'ku_netflix_comedy_hd',
     name: 'KU | NETFLIX COMEDY HD',
     category: 'Movies & Series',
@@ -1109,7 +1111,7 @@ final List<ChannelModel> kChannels = [
       'http://vip2.sharkhost.xyz:80/live/9143315182/7352465335/487974.m3u8'
     ],
   ),
-  const ChannelModel(
+  ChannelModel(
     id: 'ku_netflix_drama_1_hd',
     name: 'KU | NETFLIX DRAMA 1 HD',
     category: 'Movies & Series',
@@ -1117,7 +1119,7 @@ final List<ChannelModel> kChannels = [
       'http://vip2.sharkhost.xyz:80/live/9143315182/7352465335/487994.m3u8'
     ],
   ),
-  const ChannelModel(
+  ChannelModel(
     id: 'ku_netflix_drama_2_hd',
     name: 'KU | NETFLIX DRAMA 2 HD',
     category: 'Movies & Series',
@@ -1125,7 +1127,7 @@ final List<ChannelModel> kChannels = [
       'http://vip2.sharkhost.xyz:80/live/9143315182/7352465335/487993.m3u8'
     ],
   ),
-  const ChannelModel(
+  ChannelModel(
     id: 'ku_netflix_kids_hd',
     name: 'KU | NETFLIX KIDS HD',
     category: 'Kids',
@@ -1133,25 +1135,25 @@ final List<ChannelModel> kChannels = [
       'http://vip2.sharkhost.xyz:80/live/9143315182/7352465335/487967.m3u8'
     ],
   ),
-  const ChannelModel(
+  ChannelModel(
     id: 'ku_iraqia_kurdish',
     name: 'KU | IRAQIA KURDISH',
     category: 'Kurdish',
     streamUrls: ['https://imn-live.esite-lab.com/hls/iraqia-kurdish.m3u8'],
   ),
-  const ChannelModel(
+  ChannelModel(
     id: 'ku_iraqia_news',
     name: 'KU | IRAQIA NEWS',
     category: 'News',
     streamUrls: ['https://imn-live.esite-lab.com/hls/iraqia-news.m3u8'],
   ),
-  const ChannelModel(
+  ChannelModel(
     id: 'ku_iraqia_sport',
     name: 'KU | IRAQIA SPORT',
     category: 'Sports',
     streamUrls: ['https://imn-live.esite-lab.com/hls/iraqia-sports-1.m3u8'],
   ),
-  const ChannelModel(
+  ChannelModel(
     id: 'ku_peshmarga_tv_hd',
     name: 'KU | PESHMARGA TV HD',
     category: 'Kurdish',
@@ -1159,31 +1161,31 @@ final List<ChannelModel> kChannels = [
       'https://live20.bozztv.com/giatv/giatv-Shawkat/peshmerge/playlist.m3u8'
     ],
   ),
-  const ChannelModel(
+  ChannelModel(
     id: 'ku_diglah_tv_hd',
     name: 'KU | DIGLAH TV HD',
     category: 'International',
     streamUrls: ['https://ghaasiflu.online/Dijlah/index.m3u8'],
   ),
-  const ChannelModel(
+  ChannelModel(
     id: 'ku_befrin_tv_hd',
     name: 'KU | BEFRIN TV HD',
     category: 'Kurdish',
     streamUrls: ['https://cdn.karwan.tv/befrin-tv/index.m3u8'],
   ),
-  const ChannelModel(
+  ChannelModel(
     id: 'ku_atv_hd',
     name: 'KU | ATV HD',
     category: 'International',
     streamUrls: ['https://b.livev.xyz/aytv/tracks-v1a1/mono.m3u8'],
   ),
-  const ChannelModel(
+  ChannelModel(
     id: 'ku_show_tv_hd',
     name: 'KU | SHOW TV HD',
     category: 'International',
     streamUrls: ['https://b.livev.xyz/kanald/tracks-v1a1/mono.m3u8'],
   ),
-  const ChannelModel(
+  ChannelModel(
     id: 'ku_sunnah_deng',
     name: 'KU | SUNNAH DENG',
     category: 'Islam',
@@ -1191,7 +1193,7 @@ final List<ChannelModel> kChannels = [
       'https://live20.bozztv.com/akamaissh101/ssh101/oneplussunnattv/chunks.m3u8'
     ],
   ),
-  const ChannelModel(
+  ChannelModel(
     id: 'ku_biner_tv_hd',
     name: 'KU | BINER TV HD',
     category: 'Kurdish',
@@ -1199,7 +1201,7 @@ final List<ChannelModel> kChannels = [
       'https://live20.bozztv.com/giatv/giatv-Shawkat/Biner_HD/chunks.m3u8'
     ],
   ),
-  const ChannelModel(
+  ChannelModel(
     id: 'ku_alhadath_tv',
     name: 'KU | ALHADATH TV',
     category: 'News',
@@ -1207,7 +1209,7 @@ final List<ChannelModel> kChannels = [
       'https://live.alarabiya.net/alarabiapublish/alhadath.smil/alarabiapublish/alhadath_1080p/chunks.m3u8'
     ],
   ),
-  const ChannelModel(
+  ChannelModel(
     id: 'ku_mrbean_tv_hd',
     name: 'KU | MRBEAN TV HD',
     category: 'Movies & Series',
@@ -1215,13 +1217,13 @@ final List<ChannelModel> kChannels = [
       'https://amg00627-amg00627c31-rakuten-fr-3991.playouts.now.amagi.tv/playlist/amg00627-banijayfast-mrbeanfrcc-rakutenfr/playlist.m3u8'
     ],
   ),
-  const ChannelModel(
+  ChannelModel(
     id: 'ku_iraq_24_tv_hd',
     name: 'KU | IRAQ 24 TV HD',
     category: 'News',
     streamUrls: ['https://ghaasiflu.online/Iraq24/tracks-v1a1/mono.m3u8'],
   ),
-  const ChannelModel(
+  ChannelModel(
     id: 'ku_znar_kids_tv',
     name: 'KU | ZNAR KIDS TV',
     category: 'Kids',
@@ -1229,7 +1231,7 @@ final List<ChannelModel> kChannels = [
       'https://live20.bozztv.com/giatv/giatv-znarkids/znarkids/chunks.m3u8'
     ],
   ),
-  const ChannelModel(
+  ChannelModel(
     id: 'ku_ufc_tv_hd',
     name: 'KU | UFC TV HD',
     category: 'Sports',
@@ -1237,31 +1239,31 @@ final List<ChannelModel> kChannels = [
       'https://linear-893.frequency.stream/dist/xumo/893/hls/master/playlist.m3u8'
     ],
   ),
-  const ChannelModel(
+  ChannelModel(
     id: 'ku_dazn_1_tv_hd',
     name: 'KU | DAZN 1 TV HD',
     category: 'Sports',
     streamUrls: ['http://50.7.120.34:8080/DAZN1/tracks-v1a1/mono.m3u8'],
   ),
-  const ChannelModel(
+  ChannelModel(
     id: 'ku_dazn_2_tv_hd',
     name: 'KU | DAZN 2 TV HD',
     category: 'Sports',
     streamUrls: ['http://23.237.104.106:8080/DAZN_2/tracks-v1a1/mono.m3u8'],
   ),
-  const ChannelModel(
+  ChannelModel(
     id: 'ku_dazn_3_tv_hd',
     name: 'KU | DAZN 3 TV HD',
     category: 'Sports',
     streamUrls: ['http://23.237.104.106:8080/DAZN_3/tracks-v1a1/mono.m3u8'],
   ),
-  const ChannelModel(
+  ChannelModel(
     id: 'ku_dazn_4_tv_hd',
     name: 'KU | DAZN 4 TV HD',
     category: 'Sports',
     streamUrls: ['http://23.237.104.106:8080/DAZN_4/tracks-v1a1/mono.m3u8'],
   ),
-  const ChannelModel(
+  ChannelModel(
     id: 'ku_nature_time_tv',
     name: 'KU | NATURE TIME TV',
     category: 'Documentary & Edu',
@@ -1269,43 +1271,43 @@ final List<ChannelModel> kChannels = [
       'https://amg00090-blueantmedia-naturetime-samsungse-axgcn.amagi.tv/playlist/amg00090-blueantmedia-naturetime-samsungse/playlist.m3u8'
     ],
   ),
-  const ChannelModel(
+  ChannelModel(
     id: 'ku_kurdmax_tv_hd',
     name: 'KU | KURDMAX TV HD',
     category: 'Kurdish',
     streamUrls: ['http://25.mhpro1.xyz/live/zee00457/98063c219806/212807.ts'],
   ),
-  const ChannelModel(
+  ChannelModel(
     id: 'ku_kurdmax_music_tv',
     name: 'KU | KURDMAX MUSIC TV',
     category: 'Kurdish',
     streamUrls: ['http://25.mhpro1.xyz/live/zee00457/98063c219806/212806.ts'],
   ),
-  const ChannelModel(
+  ChannelModel(
     id: 'ku_kurdmax_pepule_tv',
     name: 'KU | KURDMAX PEPULE TV',
     category: 'Kids',
     streamUrls: ['http://25.mhpro1.xyz/live/zee00457/98063c219806/212805.ts'],
   ),
-  const ChannelModel(
+  ChannelModel(
     id: 'ku_jazzira_tv_hd',
     name: 'KU | JAZZIRA TV HD',
     category: 'News',
     streamUrls: ['https://live-hls-web-aja2-gcp.thehlive.com/AJA2/01.m3u8'],
   ),
-  const ChannelModel(
+  ChannelModel(
     id: 'ku_jazzira_tv_hd_2',
     name: 'KU | JAZZIRA TV HD 2',
     category: 'News',
     streamUrls: ['https://live-hls-apps-ajm2-fa.getaj.net/AJM2/01.m3u8'],
   ),
-  const ChannelModel(
+  ChannelModel(
     id: 'ku_stv_oremar_tv',
     name: 'KU | STV OREMAR TV',
     category: 'Kurdish',
     streamUrls: ['https://lbgo.bozztv.com/ssh101/live/stv-oremar/playlist.m3u8'],
   ),
-  const ChannelModel(
+  ChannelModel(
     id: 'ku_bahrain_sports_1',
     name: 'KU | Bahrain Sports 1',
     category: 'Sports',
@@ -1313,7 +1315,7 @@ final List<ChannelModel> kChannels = [
       'https://5c7b683162943.streamlock.net/live/sportsone/playlist.m3u8'
     ],
   ),
-  const ChannelModel(
+  ChannelModel(
     id: 'ku_bahrain_sports_2',
     name: 'KU | Bahrain Sports 2',
     category: 'Sports',
@@ -1321,7 +1323,7 @@ final List<ChannelModel> kChannels = [
       'https://5c7b683162943.streamlock.net/live/bahrainsportstwo/playlist.m3u8'
     ],
   ),
-  const ChannelModel(
+  ChannelModel(
     id: 'ku_bahrain_tv',
     name: 'KU | Bahrain TV',
     category: 'International',
@@ -1329,7 +1331,7 @@ final List<ChannelModel> kChannels = [
       'https://5c7b683162943.streamlock.net/live/bahraintvmain/playlist.m3u8'
     ],
   ),
-  const ChannelModel(
+  ChannelModel(
     id: 'ku_bahrain_international',
     name: 'KU | Bahrain International',
     category: 'International',
@@ -1337,7 +1339,7 @@ final List<ChannelModel> kChannels = [
       'https://5c7b683162943.streamlock.net/live/bahraininternational/playlist.m3u8'
     ],
   ),
-  const ChannelModel(
+  ChannelModel(
     id: 'ku_bahrain_quran',
     name: 'KU | Bahrain Quran',
     category: 'Islam',
@@ -1345,7 +1347,7 @@ final List<ChannelModel> kChannels = [
       'https://5c7b683162943.streamlock.net/live/bahrainquran/playlist.m3u8'
     ],
   ),
-  const ChannelModel(
+  ChannelModel(
     id: 'ku_rania_tv_hd',
     name: 'KU | RANIA TV HD',
     category: 'Kurdish',
@@ -1353,19 +1355,19 @@ final List<ChannelModel> kChannels = [
       'https://ranyatv.avrstream.com/RanyaTV/tracks-v1a1/playlist.m3u8'
     ],
   ),
-  const ChannelModel(
+  ChannelModel(
     id: 'ku_ranya_city_tv',
     name: 'KU | RANYA CITY TV',
     category: 'Kurdish',
     streamUrls: ['https://avr.host247.net/Ranya/RanyaCity/tracks-v1a1/mono.m3u8'],
   ),
-  const ChannelModel(
+  ChannelModel(
     id: 'ku_qellat_tv_hd',
     name: 'KU | QELLAT TV HD',
     category: 'Kurdish',
     streamUrls: ['http://213.32.255.86:1935/live/Qellat_tv/playlist.m3u8'],
   ),
-  const ChannelModel(
+  ChannelModel(
     id: 'ku_arabia_tv_hd',
     name: 'KU | ARABIA TV HD',
     category: 'News',
@@ -1373,19 +1375,19 @@ final List<ChannelModel> kChannels = [
       'https://live.alarabiya.net/alarabiapublish/alarabiya.smil/playlist.m3u8'
     ],
   ),
-  const ChannelModel(
+  ChannelModel(
     id: 'ku_kelga_tv_hd',
     name: 'KU | KELGA TV HD',
     category: 'Kurdish',
     streamUrls: ['https://lbgo.bozztv.com/ssh101/live/Kelga/playlist.m3u8'],
   ),
-  const ChannelModel(
+  ChannelModel(
     id: 'ku_rashhed_tv_hd',
     name: 'KU | RASHHED TV HD',
     category: 'International',
     streamUrls: ['https://media1.livaat.com/static/AL-RASHEED-HD/playlist.m3u8'],
   ),
-  const ChannelModel(
+  ChannelModel(
     id: 'ku_zagros_tv_hd',
     name: 'KU | ZAGROS TV HD',
     category: 'Kurdish',
@@ -1393,7 +1395,7 @@ final List<ChannelModel> kChannels = [
       'https://hlspackager.akamaized.net/live/DB/ZAGROS_TV/HLS/ZAGROS_TV.m3u8'
     ],
   ),
-  const ChannelModel(
+  ChannelModel(
     id: 'ku_3abn_kids_tv',
     name: 'KU | 3ABN KIDS TV',
     category: 'Kids',
@@ -1401,13 +1403,13 @@ final List<ChannelModel> kChannels = [
       'https://3abn.bozztv.com/3abn2/Kids_live/smil:Kids_live.smil/playlist.m3u8'
     ],
   ),
-  const ChannelModel(
+  ChannelModel(
     id: 'ku_taha_kids_tv_hd',
     name: 'KU | TAHA KIDS TV HD',
     category: 'Kids',
     streamUrls: ['https://stream.starmenajo.com/hls/app/live/ts:fhd.m3u8'],
   ),
-  const ChannelModel(
+  ChannelModel(
     id: 'ku_ld_nujen_tv',
     name: 'KU | LD NUJEN TV',
     category: 'Kurdish',
@@ -1416,13 +1418,13 @@ final List<ChannelModel> kChannels = [
       'http://25.mhpro1.xyz/live/zee00457/98063c219806/212795.ts',
     ],
   ),
-  const ChannelModel(
+  ChannelModel(
     id: 'ku_derin_tv_hd',
     name: 'KU | DERIN TV HD',
     category: 'Kurdish',
     streamUrls: ['http://baskhd.ddns.net:40/live/Derin/playlist.m3u8'],
   ),
-  const ChannelModel(
+  ChannelModel(
     id: 'ku_bbc_news_tv',
     name: 'KU | BBC NEWS TV',
     category: 'News',
@@ -1430,7 +1432,7 @@ final List<ChannelModel> kChannels = [
       'https://vs-hls-push-ww-live.akamaized.net/x=4/i=urn:bbc:pips:service:bbc_news_channel_hd/t=3840/v=pv14/b=5070016/main.m3u8'
     ],
   ),
-  const ChannelModel(
+  ChannelModel(
     id: 'ku_ld_sport_1_tv',
     name: 'KU | LD SPORT 1 TV',
     category: 'Sports',
@@ -1439,7 +1441,7 @@ final List<ChannelModel> kChannels = [
       'http://27966691.tvway.pro/live/Q52F93A8/54122821/526629.ts',
     ],
   ),
-  const ChannelModel(
+  ChannelModel(
     id: 'ku_nrt_sport_tv',
     name: 'KU | NRT SPORT TV',
     category: 'Sports',
@@ -1449,7 +1451,7 @@ final List<ChannelModel> kChannels = [
       'http://s21tv.co:2082/live/893963693051/bHksg68fWnri8/807709.ts',
     ],
   ),
-  const ChannelModel(
+  ChannelModel(
     id: 'ku_aso_sport_tv',
     name: 'KU | ASO SPORT TV',
     category: 'Sports',
@@ -1458,7 +1460,7 @@ final List<ChannelModel> kChannels = [
       'http://mytop2020.life:2095/live/893963693051/bHksg68fWnri8/807597.ts',
     ],
   ),
-  const ChannelModel(
+  ChannelModel(
     id: 'ku_duhok_sport_tv',
     name: 'KU | DUHOK SPORT TV',
     category: 'Sports',
@@ -1467,7 +1469,7 @@ final List<ChannelModel> kChannels = [
       'http://mytop2020.life:2095/live/893963693051/bHksg68fWnri8/807625.ts',
     ],
   ),
-  const ChannelModel(
+  ChannelModel(
     id: 'ku_dasinya_sport_tv',
     name: 'KU | DASINYA SPORT TV',
     category: 'Sports',
@@ -1475,7 +1477,7 @@ final List<ChannelModel> kChannels = [
       'http://m3u.drm-26.com/live/Mkdtv1_061261/4STJysUc/689911.m3u8'
     ],
   ),
-  const ChannelModel(
+  ChannelModel(
     id: 'ku_zaxo_sport_tv',
     name: 'KU | ZAXO SPORT TV',
     category: 'Sports',
@@ -1483,7 +1485,7 @@ final List<ChannelModel> kChannels = [
       'http://m3u.drm-26.com/live/Mkdtv1_061261/4STJysUc/280431.m3u8'
     ],
   ),
-  const ChannelModel(
+  ChannelModel(
     id: 'ku_alwan_sport_1_tv',
     name: 'KU | ALWAN SPORT 1 TV',
     category: 'Sports',
@@ -1491,7 +1493,7 @@ final List<ChannelModel> kChannels = [
       'http://m3u.drm-26.com/live/Mkdtv1_061261/4STJysUc/1641618.m3u8'
     ],
   ),
-  const ChannelModel(
+  ChannelModel(
     id: 'ku_alwan_sport_2_tv',
     name: 'KU | ALWAN SPORT 2 TV',
     category: 'Sports',
@@ -1499,37 +1501,37 @@ final List<ChannelModel> kChannels = [
       'http://m3u.drm-26.com:80/live/Mkdtv1_061261/4STJysUc/1641619.m3u8'
     ],
   ),
-  const ChannelModel(
+  ChannelModel(
     id: 'ku_bein_sport_1_tv',
     name: 'KU | BEIN SPORT 1 TV',
     category: 'Sports',
     streamUrls: ['http://xtreamutv.org:80/live/pvVrD1gEuh/Wty1TYowId/110.m3u8'],
   ),
-  const ChannelModel(
+  ChannelModel(
     id: 'ku_bein_sport_2_tv',
     name: 'KU | BEIN SPORT 2 TV',
     category: 'Sports',
     streamUrls: ['http://xtreamutv.org:80/live/pvVrD1gEuh/Wty1TYowId/111.m3u8'],
   ),
-  const ChannelModel(
+  ChannelModel(
     id: 'ku_bein_sport_3_tv',
     name: 'KU | BEIN SPORT 3 TV',
     category: 'Sports',
     streamUrls: ['http://xtreamutv.org:80/live/pvVrD1gEuh/Wty1TYowId/112.m3u8'],
   ),
-  const ChannelModel(
+  ChannelModel(
     id: 'ku_bein_sport_4_tv',
     name: 'KU | BEIN SPORT 4 TV',
     category: 'Sports',
     streamUrls: ['http://xtreamutv.org:80/live/pvVrD1gEuh/Wty1TYowId/113.m3u8'],
   ),
-  const ChannelModel(
+  ChannelModel(
     id: 'ku_bein_sport_5_tv',
     name: 'KU | BEIN SPORT 5 TV',
     category: 'Sports',
     streamUrls: ['http://xtreamutv.org:80/live/pvVrD1gEuh/Wty1TYowId/114.m3u8'],
   ),
-  const ChannelModel(
+  ChannelModel(
     id: 'ku_duhok_tv_hd',
     name: 'KU | DUHOK TV HD',
     category: 'Kurdish',
@@ -1539,7 +1541,7 @@ final List<ChannelModel> kChannels = [
       'http://25.mhpro1.xyz/live/zee00457/98063c219806/212837.ts',
     ],
   ),
-  const ChannelModel(
+  ChannelModel(
     id: 'ku_kirkuk_tv_hd',
     name: 'KU | KIRKUK TV HD',
     category: 'Kurdish',
@@ -1547,7 +1549,7 @@ final List<ChannelModel> kChannels = [
       'http://m3u.drm-26.com:80/live/Mkdtv1_061261/4STJysUc/29289.m3u8'
     ],
   ),
-  const ChannelModel(
+  ChannelModel(
     id: 'ku_asman_tv_hd',
     name: 'KU | ASMAN TV HD',
     category: 'Kurdish',
@@ -1555,7 +1557,7 @@ final List<ChannelModel> kChannels = [
       'http://m3u.drm-26.com:80/live/Mkdtv1_061261/4STJysUc/280455.m3u8'
     ],
   ),
-  const ChannelModel(
+  ChannelModel(
     id: 'ku_nrt_4_tv_hd',
     name: 'KU | NRT 4 TV HD',
     category: 'Kurdish',
@@ -1563,7 +1565,7 @@ final List<ChannelModel> kChannels = [
       'http://m3u.drm-26.com:80/live/Mkdtv1_061261/4STJysUc/129975.m3u8'
     ],
   ),
-  const ChannelModel(
+  ChannelModel(
     id: 'ku_mbc_1_tv_hd',
     name: 'KU | MBC 1 TV HD',
     category: 'Movies & Series',
@@ -1571,19 +1573,19 @@ final List<ChannelModel> kChannels = [
       'https://shd-gcp-live.edgenextcdn.net/live/bitmovin-mbc-1/15cf99af5de54063fdabfefe66adc075/index.m3u8'
     ],
   ),
-  const ChannelModel(
+  ChannelModel(
     id: 'ku_mbc_2_tv_hd',
     name: 'KU | MBC 2 TV HD',
     category: 'Movies & Series',
     streamUrls: ['http://25.mhpro1.xyz/live/zee00457/98063c219806/168140.ts'],
   ),
-  const ChannelModel(
+  ChannelModel(
     id: 'ku_mbc_3_tv_hd',
     name: 'KU | MBC 3 TV HD',
     category: 'Kids',
     streamUrls: ['http://25.mhpro1.xyz/live/zee00457/98063c219806/168088.ts'],
   ),
-  const ChannelModel(
+  ChannelModel(
     id: 'ku_mbc_iraq_tv',
     name: 'KU | MBC IRAQ TV',
     category: 'Movies & Series',
@@ -1592,13 +1594,13 @@ final List<ChannelModel> kChannels = [
       'http://25.mhpro1.xyz/live/zee00457/98063c219806/168134.ts',
     ],
   ),
-  const ChannelModel(
+  ChannelModel(
     id: 'ku_mbc_masr_tv',
     name: 'KU | MBC MASR TV',
     category: 'Movies & Series',
     streamUrls: ['http://25.mhpro1.xyz/live/zee00457/98063c219806/2003.ts'],
   ),
-  const ChannelModel(
+  ChannelModel(
     id: 'ku_zaxo_tv_hd',
     name: 'KU | ZAXO TV HD',
     category: 'Kurdish',
@@ -1608,7 +1610,7 @@ final List<ChannelModel> kChannels = [
       'http://25.mhpro1.xyz/live/zee00457/98063c219806/212730.ts',
     ],
   ),
-  const ChannelModel(
+  ChannelModel(
     id: 'ku_xabir_tv_hd',
     name: 'KU | XABIR TV HD',
     category: 'Kurdish',
@@ -1616,7 +1618,7 @@ final List<ChannelModel> kChannels = [
       'http://m3u.drm-26.com:80/live/Mkdtv1_061261/4STJysUc/456279.m3u8'
     ],
   ),
-  const ChannelModel(
+  ChannelModel(
     id: 'ku_tasawf_tv_hd',
     name: 'KU | TASAWF TV HD',
     category: 'Islam',
@@ -1624,7 +1626,7 @@ final List<ChannelModel> kChannels = [
       'http://m3u.drm-26.com:80/live/Mkdtv1_061261/4STJysUc/280441.m3u8'
     ],
   ),
-  const ChannelModel(
+  ChannelModel(
     id: 'ku_qallam_tv_hd',
     name: 'KU | QALLAM TV HD',
     category: 'Kurdish',
@@ -1633,7 +1635,7 @@ final List<ChannelModel> kChannels = [
       'http://25.mhpro1.xyz/live/zee00457/98063c219806/212762.ts',
     ],
   ),
-  const ChannelModel(
+  ChannelModel(
     id: 'ku_qallam_ayini_tv_hd',
     name: 'KU | QALLAM AYINI TV HD',
     category: 'Islam',
@@ -1642,13 +1644,13 @@ final List<ChannelModel> kChannels = [
       'http://25.mhpro1.xyz/live/zee00457/98063c219806/212761.ts',
     ],
   ),
-  const ChannelModel(
+  ChannelModel(
     id: 'ku_qallam_kids_tv',
     name: 'KU | QALLAM KIDS TV',
     category: 'Kids',
     streamUrls: ['http://25.mhpro1.xyz/live/zee00457/98063c219806/212759.ts'],
   ),
-  const ChannelModel(
+  ChannelModel(
     id: 'ku_nrt_2_tv_hd',
     name: 'KU | NRT 2 TV HD',
     category: 'Kurdish',
@@ -1657,7 +1659,7 @@ final List<ChannelModel> kChannels = [
       'http://25.mhpro1.xyz/live/zee00457/98063c219806/212769.ts',
     ],
   ),
-  const ChannelModel(
+  ChannelModel(
     id: 'ku_kani_tv_hd',
     name: 'KU | KANI TV HD',
     category: 'Kurdish',
@@ -1665,7 +1667,7 @@ final List<ChannelModel> kChannels = [
       'http://m3u.drm-26.com:80/live/Mkdtv1_061261/4STJysUc/150570.m3u8'
     ],
   ),
-  const ChannelModel(
+  ChannelModel(
     id: 'ku_dasinya_tv_hd',
     name: 'KU | DASINYA TV HD',
     category: 'Kurdish',
@@ -1673,7 +1675,7 @@ final List<ChannelModel> kChannels = [
       'http://m3u.drm-26.com:80/live/Mkdtv1_061261/4STJysUc/312579.m3u8'
     ],
   ),
-  const ChannelModel(
+  ChannelModel(
     id: 'ku_minara_tv_hd',
     name: 'KU | MINARA TV HD',
     category: 'Islam',
@@ -1681,7 +1683,7 @@ final List<ChannelModel> kChannels = [
       'http://m3u.drm-26.com:80/live/Mkdtv1_061261/4STJysUc/129888.m3u8'
     ],
   ),
-  const ChannelModel(
+  ChannelModel(
     id: 'ku_zed_tv_hd',
     name: 'KU | ZED TV HD',
     category: 'Kurdish',
@@ -1689,7 +1691,7 @@ final List<ChannelModel> kChannels = [
       'http://mytop2020.life:2095/live/893963693051/bHksg68fWnri8/807753.ts'
     ],
   ),
-  const ChannelModel(
+  ChannelModel(
     id: 'ku_zed_plus_tv',
     name: 'KU | ZED PLUS TV',
     category: 'Kurdish',
@@ -1697,7 +1699,7 @@ final List<ChannelModel> kChannels = [
       'http://mytop2020.life:2095/live/893963693051/bHksg68fWnri8/807752.ts'
     ],
   ),
-  const ChannelModel(
+  ChannelModel(
     id: 'ku_u2_tv',
     name: 'KU | U2 TV',
     category: 'Movies & Series',
@@ -1705,7 +1707,7 @@ final List<ChannelModel> kChannels = [
       'http://line.iptv-4k.cc/live/Tuankeane9/C430F4/1443631.ts'
     ],
   ),
-  const ChannelModel(
+  ChannelModel(
     id: 'ku_newline_1_tv_hd',
     name: 'KU | NEWLINE 1 TV HD',
     category: 'Movies & Series',
@@ -1713,127 +1715,127 @@ final List<ChannelModel> kChannels = [
       'http://mytop2020.life:2095/live/893963693051/bHksg68fWnri8/807691.ts'
     ],
   ),
-  const ChannelModel(
+  ChannelModel(
     id: 'ku_newline_2_tv_hd',
     name: 'KU | NEWLINE 2 TV HD',
     category: 'Movies & Series',
     streamUrls: ['http://25.mhpro1.xyz/live/zee00457/98063c219806/212782.ts'],
   ),
-  const ChannelModel(
+  ChannelModel(
     id: 'ku_newline_movies_tv_hd',
     name: 'KU | NEWLINE MOVIES TV HD',
     category: 'Movies & Series',
     streamUrls: ['http://25.mhpro1.xyz/live/zee00457/98063c219806/212779.ts'],
   ),
-  const ChannelModel(
+  ChannelModel(
     id: 'ku_newline_sport_tv_hd',
     name: 'KU | NEWLINE SPORT TV HD',
     category: 'Sports',
     streamUrls: ['http://25.mhpro1.xyz/live/zee00457/98063c219806/212777.ts'],
   ),
-  const ChannelModel(
+  ChannelModel(
     id: 'ku_dasinya_kids_tv',
     name: 'KU | DASINYA KIDS TV',
     category: 'Kids',
     streamUrls: ['http://25.mhpro1.xyz/live/zee00457/98063c219806/212845.ts'],
   ),
-  const ChannelModel(
+  ChannelModel(
     id: 'ku_delal_sport_tv',
     name: 'KU | DELAL SPORT TV',
     category: 'Sports',
     streamUrls: ['http://25.mhpro1.xyz/live/zee00457/98063c219806/212843.ts'],
   ),
-  const ChannelModel(
+  ChannelModel(
     id: 'ku_nrt_3_tv_hd',
     name: 'KU | NRT 3 TV HD',
     category: 'Kurdish',
     streamUrls: ['http://25.mhpro1.xyz/live/zee00457/98063c219806/212768.ts'],
   ),
-  const ChannelModel(
+  ChannelModel(
     id: 'ku_sima_tv_hd',
     name: 'KU | SIMA TV HD',
     category: 'Kurdish',
     streamUrls: ['http://25.mhpro1.xyz/live/zee00457/98063c219806/212743.ts'],
   ),
-  const ChannelModel(
+  ChannelModel(
     id: 'ku_slemani_tv_hd',
     name: 'KU | SLEMANI TV HD',
     category: 'Kurdish',
     streamUrls: ['http://25.mhpro1.xyz/live/zee00457/98063c219806/212740.ts'],
   ),
-  const ChannelModel(
+  ChannelModel(
     id: 'ku_u_tv_hewler',
     name: 'KU | U TV HEWLER',
     category: 'Kurdish',
     streamUrls: ['http://25.mhpro1.xyz/live/zee00457/98063c219806/212734.ts'],
   ),
-  const ChannelModel(
+  ChannelModel(
     id: 'ku_see_sport_1',
     name: 'KU | SEE SPORT 1',
     category: 'Sports',
     streamUrls: ['http://25.mhpro1.xyz/live/zee00457/98063c219806/212729.ts'],
   ),
-  const ChannelModel(
+  ChannelModel(
     id: 'ku_alkass_1_tv',
     name: 'KU | ALKASS 1 TV',
     category: 'Sports',
     streamUrls: ['http://25.mhpro1.xyz/live/zee00457/98063c219806/89778.ts'],
   ),
-  const ChannelModel(
+  ChannelModel(
     id: 'ku_alkass_2_tv',
     name: 'KU | ALKASS 2 TV',
     category: 'Sports',
     streamUrls: ['http://25.mhpro1.xyz/live/zee00457/98063c219806/89779.ts'],
   ),
-  const ChannelModel(
+  ChannelModel(
     id: 'ku_alkass_4_tv',
     name: 'KU | ALKASS 4 TV',
     category: 'Sports',
     streamUrls: ['http://25.mhpro1.xyz/live/zee00457/98063c219806/210262.ts'],
   ),
-  const ChannelModel(
+  ChannelModel(
     id: 'ku_majd_kids_tv',
     name: 'KU | Majd KIDS TV',
     category: 'Kids',
     streamUrls: ['http://25.mhpro1.xyz/live/zee00457/98063c219806/4641.ts'],
   ),
-  const ChannelModel(
+  ChannelModel(
     id: 'ku_bmc_tv_hd',
     name: 'KU | BMC TV HD',
     category: 'Kurdish',
     streamUrls: ['http://25.mhpro1.xyz/live/zee00457/98063c219806/212847.ts'],
   ),
-  const ChannelModel(
+  ChannelModel(
     id: 'ku_dasinya_sport_tv_2',
     name: 'KU | DASINYA SPORT TV',
     category: 'Sports',
     streamUrls: ['http://25.mhpro1.xyz/live/zee00457/98063c219806/212844.ts'],
   ),
-  const ChannelModel(
+  ChannelModel(
     id: 'ku_derwaza_music_tv',
     name: 'KU | DERWAZA MUSIC TV',
     category: 'Kurdish',
     streamUrls: ['http://25.mhpro1.xyz/live/zee00457/98063c219806/212841.ts'],
   ),
-  const ChannelModel(
+  ChannelModel(
     id: 'ku_derwaza_tv_hd',
     name: 'KU | DERWAZA TV HD',
     category: 'Kurdish',
     streamUrls: ['http://25.mhpro1.xyz/live/zee00457/98063c219806/212840.ts'],
   ),
-  const ChannelModel(
+  ChannelModel(
     id: 'ku_dimen_tv_hd',
     name: 'KU | DIMEN TV HD',
     category: 'Kurdish',
     streamUrls: ['http://25.mhpro1.xyz/live/zee00457/98063c219806/212839.ts'],
   ),
-  const ChannelModel(
+  ChannelModel(
     id: 'ku_saudi_news_tv',
     name: 'KU | SAUDI NEWS TV',
     category: 'News',
     streamUrls: ['http://25.mhpro1.xyz/live/zee00457/98063c219806/3590.ts'],
   ),
-  const ChannelModel(
+  ChannelModel(
     id: 'ku_dever_tv_hd',
     name: 'KU | DEVER TV HD',
     category: 'Kurdish',
@@ -1841,7 +1843,7 @@ final List<ChannelModel> kChannels = [
       'http://tomixe.in/live/SME3UM814GQ7761/425HJZJOaW/771668.ts'
     ],
   ),
-  const ChannelModel(
+  ChannelModel(
     id: 'ku_biner_sport_tv',
     name: 'KU | BINER SPORT TV',
     category: 'Sports',
@@ -1849,7 +1851,7 @@ final List<ChannelModel> kChannels = [
       'https://183.giatvcdn.com/ssh101/ssh101/binertvzaxo/playlist.m3u8'
     ],
   ),
-  const ChannelModel(
+  ChannelModel(
     id: 'ku_falcon_sport_tv',
     name: 'KU | FALCON SPORT TV',
     category: 'Sports',
@@ -1857,7 +1859,7 @@ final List<ChannelModel> kChannels = [
       'http://yusftsoreforver.ddns.net/live/ku/ku/unit/falcone_1/index.m3u8'
     ],
   ),
-  const ChannelModel(
+  ChannelModel(
     id: 'ku_ava_sport',
     name: 'KU | AVA SPORT',
     category: 'Sports',
@@ -1865,19 +1867,19 @@ final List<ChannelModel> kChannels = [
       'http://yusftsoreforver.ddns.net/live/ku/ku/unit/Ava_Sport/index.m3u8'
     ],
   ),
-  const ChannelModel(
+  ChannelModel(
     id: 'ku_baby_time_tv',
     name: 'KU | BABY TIME TV',
     category: 'Kids',
     streamUrls: ['http://178.134.1.158:8081/babytime/index.m3u8'],
   ),
-  const ChannelModel(
+  ChannelModel(
     id: 'ku_jazzira_document_tv',
     name: 'KU | JAZZIRA DOCUMENT TV',
     category: 'Documentary & Edu',
     streamUrls: ['https://live-hls-apps-ajd-v3-fa.getaj.net/AJD/index.m3u8'],
   ),
-  const ChannelModel(
+  ChannelModel(
     id: 'ku_alsharq_tv_hd',
     name: 'KU | ALSHARQ TV HD',
     category: 'Documentary & Edu',
@@ -1885,7 +1887,7 @@ final List<ChannelModel> kChannels = [
       'https://svs.itworkscdn.net/asharqdocumentarylive/asharqdocumentary.smil/playlist_dvr.m3u8'
     ],
   ),
-  const ChannelModel(
+  ChannelModel(
     id: 'ku_cgtn_document_tv',
     name: 'KU | CGTN DOCUMENT TV',
     category: 'Documentary & Edu',
@@ -1893,7 +1895,7 @@ final List<ChannelModel> kChannels = [
       'https://amg00405-rakutentv-cgtndocumentary-rakuten-0ql8j.amagi.tv/master.m3u8'
     ],
   ),
-  const ChannelModel(
+  ChannelModel(
     id: 'ku_halabja_tv_hd',
     name: 'KU | HALABJA TV HD',
     category: 'Kurdish',
@@ -2018,7 +2020,7 @@ class _ChannelsHomeTabState extends State<ChannelsHomeTab> {
   String _selectedCategory = 'All';
   String _searchQuery = '';
 
-  final List> _categories = const [
+  static const List> _categories = [
     {'key': 'All', 'label': 'هەمی'},
     {'key': 'News', 'label': 'News'},
     {'key': 'Sports', 'label': 'Sports'},
