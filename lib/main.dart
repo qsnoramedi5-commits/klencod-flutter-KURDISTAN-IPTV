@@ -218,8 +218,7 @@ const Map<String, String> kChannelLogos = {
 };
 
 String? resolveChannelLogo(String channelName) {
-  final lower = channelName.toLowerCase().trim();
-  String cleaned = lower;
+  String cleaned = channelName.toLowerCase().trim();
   if (cleaned.startsWith('ku |')) {
     cleaned = cleaned.substring(4).trim();
   } else if (cleaned.startsWith('ar |')) {
@@ -2082,7 +2081,7 @@ class _ChannelsHomeTabState extends State<ChannelsHomeTab> {
                     width: 36,
                     height: 36,
                     fit: BoxFit.cover,
-                    errorBuilder: (_, __, ___) => const Icon(
+                    errorBuilder: (ctx, err, stack) => const Icon(
                       Icons.live_tv_rounded,
                       color: Color(0xFF38BDF8),
                       size: 32,
@@ -2124,7 +2123,7 @@ class _ChannelsHomeTabState extends State<ChannelsHomeTab> {
               padding: const EdgeInsets.symmetric(horizontal: 12),
               scrollDirection: Axis.horizontal,
               itemCount: _categories.length,
-              separatorBuilder: (_, __) => const SizedBox(width: 8),
+              separatorBuilder: (ctx, idx) => const SizedBox(width: 8),
               itemBuilder: (context, index) {
                 final cat = _categories[index];
                 final key = cat['key']!;
@@ -2213,7 +2212,7 @@ class ChannelGridTile extends StatelessWidget {
           borderRadius: BorderRadius.circular(14),
           border: Border.all(
             color: serverCount > 1
-                ? const Color(0xFF38BDF8).withValues(alpha: 0.45)
+                ? const Color(0xFF38BDF8).withAlpha(115)
                 : Colors.white10,
           ),
         ),
@@ -2296,7 +2295,7 @@ class ChannelLogoBox extends StatelessWidget {
               ),
             );
           },
-          errorBuilder: (_, __, ___) => _fallback(),
+          errorBuilder: (ctx, err, stack) => _fallback(),
         ),
       ),
     );
@@ -2720,7 +2719,7 @@ class SettingsTab extends StatelessWidget {
                     width: 54,
                     height: 54,
                     fit: BoxFit.cover,
-                    errorBuilder: (_, __, ___) => const Icon(
+                    errorBuilder: (ctx, err, stack) => const Icon(
                       Icons.live_tv_rounded,
                       size: 44,
                       color: Color(0xFF38BDF8),
