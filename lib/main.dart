@@ -2020,14 +2020,13 @@ class _ChannelsHomeTabState extends State<ChannelsHomeTab> {
   String _selectedCategory = 'All';
   String _searchQuery = '';
 
-  static const List> _categories = [
+  static const _categories = [
     {'key': 'All', 'label': 'هەمی'},
     {'key': 'News', 'label': 'News'},
     {'key': 'Sports', 'label': 'Sports'},
     {'key': 'Kids', 'label': 'Kids'},
     {'key': 'Islam', 'label': 'Islam'},
     {'key': 'Kurdish', 'label': 'Kurdish'},
-    {'key': 'Movies & Series', 'label': 'Movies & Series'},
     {'key': 'Documentary & Edu', 'label': 'Documentary & Edu'},
     {'key': 'International', 'label': 'International'},
   ];
