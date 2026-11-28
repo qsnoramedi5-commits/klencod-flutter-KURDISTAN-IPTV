@@ -218,10 +218,13 @@ const Map<String, String> kChannelLogos = {
 };
 
 String? resolveChannelLogo(String channelName) {
-  final cleaned = channelName
-      .toLowerCase()
-      .replaceFirst(RegExp(r'^(ku|ar)\s*\|\s*'), '')
-      .trim();
+  final lower = channelName.toLowerCase().trim();
+  String cleaned = lower;
+  if (cleaned.startsWith('ku |')) {
+    cleaned = cleaned.substring(4).trim();
+  } else if (cleaned.startsWith('ar |')) {
+    cleaned = cleaned.substring(4).trim();
+  }
 
   if (kChannelLogos.containsKey(cleaned)) {
     return kChannelLogos[cleaned];
@@ -571,7 +574,9 @@ final List<ChannelModel> kChannels = [
     id: 'ku_khak_tv_hd',
     name: 'KU | KHAK TV HD',
     category: 'Kurdish',
-    streamUrls: ['http://bblserver.ddns.net:1935/stream/khakhd/tracks-v1a1/mono.m3u8'],
+    streamUrls: [
+      'http://bblserver.ddns.net:1935/stream/khakhd/tracks-v1a1/mono.m3u8'
+    ],
   ),
   const ChannelModel(
     id: 'ku_payam_tv_hd',
@@ -2298,9 +2303,12 @@ class ChannelLogoBox extends StatelessWidget {
   }
 
   Widget _fallback() {
-    final cleanLabel = channelName
-        .replaceFirst(RegExp(r'^(KU|AR)\s*\|\s*', caseSensitive: false), '')
-        .trim();
+    String cleanLabel = channelName.trim();
+    if (cleanLabel.toUpperCase().startsWith('KU |')) {
+      cleanLabel = cleanLabel.substring(4).trim();
+    } else if (cleanLabel.toUpperCase().startsWith('AR |')) {
+      cleanLabel = cleanLabel.substring(4).trim();
+    }
     return Container(
       decoration: BoxDecoration(
         color: const Color(0xFF1B284B),
@@ -2341,7 +2349,6 @@ class _StrongLivePlayerScreenState extends State<StrongLivePlayerScreen> {
   ChewieController? _chewieController;
   late ScreenOrientationMode _orientationMode;
   int _currentServerIndex = 0;
-  bool _isLoading = true;
   bool _hasError = false;
   String _statusMessage = 'یێ دهێتە بارکرن...';
   Timer? _initTimeoutTimer;
@@ -2363,7 +2370,6 @@ class _StrongLivePlayerScreenState extends State<StrongLivePlayerScreen> {
     if (!mounted) return;
     setState(() {
       _currentServerIndex = index;
-      _isLoading = true;
       _hasError = false;
       _statusMessage = 'سێرڤەرێ ${index + 1} دهێتە کارکرن...';
     });
@@ -2420,7 +2426,6 @@ class _StrongLivePlayerScreenState extends State<StrongLivePlayerScreen> {
 
       if (mounted) {
         setState(() {
-          _isLoading = false;
           _hasError = false;
         });
       }
@@ -2454,7 +2459,6 @@ class _StrongLivePlayerScreenState extends State<StrongLivePlayerScreen> {
       _playServer(nextIndex, allowAutoSwitch: true);
     } else {
       setState(() {
-        _isLoading = false;
         _hasError = true;
         _statusMessage = 'پەخشێ سێرڤەری بۆ دەمەکی نەبەردەستە';
       });
@@ -2757,7 +2761,7 @@ class SettingsTab extends StatelessWidget {
               children: [
                 SwitchListTile(
                   value: autoFailoverServers,
-                  activeThumbColor: const Color(0xFF38BDF8),
+                  activeColor: const Color(0xFF38BDF8),
                   title: const Text('گوهۆڕینا ئۆتۆماتیکی یا سێرڤەران'),
                   subtitle: const Text(
                     'ئەگەر سێرڤەرێ ئێکێ کارنەکەت، ب خوە بچیتە سەر سێرڤەرێ دووێ یان سێیێ',
