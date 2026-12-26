@@ -30,7 +30,7 @@ class AppStrings {
       };
 
   String get searchHint => switch (lang) {
-        AppLang.badini => 'search the channel',
+        AppLang.badini => 'لێگەڕینا کەنالی',
         AppLang.sorani => 'گەڕان بۆ کەناڵ',
         AppLang.arabic => 'ابحث عن القناة',
         AppLang.english => 'search the channel',
@@ -50,14 +50,114 @@ class AppStrings {
         AppLang.english => 'Settings',
       };
 
-  String get aboutDesc =>
-      'ئەپێ KURDISTAN IPTV ئەپلیکەیشنەکی مۆدێرن و ب ساناهی یە کو بۆ وی چەندی هاتیه دروستکرن دا بکارهێنەر بشێت هەر دەم و هەر جهەکی بڤێت ب ڕێکا ئینتەرنێتی ل کەناڵێن تەلەفزیۆنی یێن ڕاستەوخۆ و بەرنامەیێن دلخوازێن خۆ ببینیت، بێی کو پێدڤی ب سەتەلایت یان کێبلێن ئاڵۆز هەبیت';
+  String get website => switch (lang) {
+        AppLang.badini => 'مالپەڕ',
+        AppLang.sorani => 'وێبسایت',
+        AppLang.arabic => 'الموقع',
+        AppLang.english => 'WEBSITE',
+      };
+
+  String get aboutUs => switch (lang) {
+        AppLang.badini => 'دەربارەی مە',
+        AppLang.sorani => 'دەربارەی ئێمە',
+        AppLang.arabic => 'من نحن',
+        AppLang.english => 'ABOUT US',
+      };
+
+  String get contactUs => switch (lang) {
+        AppLang.badini => 'پەیوەندی',
+        AppLang.sorani => 'پەیوەندی',
+        AppLang.arabic => 'تواصل معنا',
+        AppLang.english => 'CONTACT US',
+      };
+
+  String get version => switch (lang) {
+        AppLang.badini => 'وەشان',
+        AppLang.sorani => 'وەشان',
+        AppLang.arabic => 'الإصدار',
+        AppLang.english => 'VERSION',
+      };
+
+  String get socialMedia => switch (lang) {
+        AppLang.badini => 'سۆشیال میدیا',
+        AppLang.sorani => 'سۆشیال میدیا',
+        AppLang.arabic => 'التواصل الاجتماعي',
+        AppLang.english => 'SOCIAL MEDIA',
+      };
+
+  String get aboutDesc => switch (lang) {
+        AppLang.badini =>
+          'ئەپێ KURDISTAN IPTV ئەپلیکەیشنەکی مۆدێرن و ب ساناهی یە کو ب ڕێکا ئینتەرنێتی کەنالێن ڕاستەوخۆ نیشان ددەت.',
+        AppLang.sorani =>
+          'ئەپی KURDISTAN IPTV ئەپڵیکەیشنێکی مۆدێرن و ئاسانە بۆ سەیرکردنی کەناڵە ڕاستەوخۆکان لە ڕێگەی ئینتەرنێتەوە.',
+        AppLang.arabic =>
+          'تطبيق KURDISTAN IPTV حديث وسهل لمشاهدة القنوات المباشرة عبر الإنترنت.',
+        AppLang.english =>
+          'KURDISTAN IPTV is a modern app for watching live TV channels over the internet.',
+      };
+
+  String get versionBody => switch (lang) {
+        AppLang.badini =>
+          'وەشان: 1.0.0\nنوێکرن لێرە:\nhttps://kurdistaniptv.netlify.app',
+        AppLang.sorani =>
+          'وەشان: 1.0.0\nنوێکردنەوە لێرە:\nhttps://kurdistaniptv.netlify.app',
+        AppLang.arabic =>
+          'الإصدار: 1.0.0\nالتحديث من هنا:\nhttps://kurdistaniptv.netlify.app',
+        AppLang.english =>
+          'Version: 1.0.0\nUPDATE HERE!\nhttps://kurdistaniptv.netlify.app',
+      };
+
+  String get socialBody => switch (lang) {
+        AppLang.badini =>
+          'فەیسبووک: Kurdistan Iptv\nئینستاگرام: kurdistaniptv1\nواتسئەپ: kurdistaniptv1\nتیکتۆک: kurdistaniptv1\nتێلێگرام: kurdistaniptv1',
+        AppLang.sorani =>
+          'فەیسبووک: Kurdistan Iptv\nئینستاگرام: kurdistaniptv1\nواتسئەپ: kurdistaniptv1\nتیکتۆک: kurdistaniptv1\nتێلێگرام: kurdistaniptv1',
+        AppLang.arabic =>
+          'فيسبوك: Kurdistan Iptv\nانستغرام: kurdistaniptv1\nواتساب: kurdistaniptv1\nتيك توك: kurdistaniptv1\nتيليجرام: kurdistaniptv1',
+        AppLang.english =>
+          'Facebook: Kurdistan Iptv\nInstagram: kurdistaniptv1\nWhatsApp: kurdistaniptv1\nTikTok: kurdistaniptv1\nTelegram: kurdistaniptv1',
+      };
 
   String get back => switch (lang) {
         AppLang.badini => 'گەڕانەوە',
         AppLang.sorani => 'گەڕانەوە',
         AppLang.arabic => 'رجوع',
         AppLang.english => 'Back',
+      };
+
+  String get copy => switch (lang) {
+        AppLang.badini => 'کۆپی بکە',
+        AppLang.sorani => 'کۆپی بکە',
+        AppLang.arabic => 'نسخ',
+        AppLang.english => 'Copy',
+      };
+
+  String get copied => switch (lang) {
+        AppLang.badini => 'هاتە کۆپیکرن',
+        AppLang.sorani => 'کۆپی کرا',
+        AppLang.arabic => 'تم النسخ',
+        AppLang.english => 'Copied',
+      };
+
+  String get openFailed => switch (lang) {
+        AppLang.badini => 'نەهاتە ڤەکرن، لینک کۆپی بکە یان دووبارە تاقی بکە.',
+        AppLang.sorani => 'نەکرایەوە، دووبارە هەوڵ بدە.',
+        AppLang.arabic => 'تعذر الفتح، حاول مرة أخرى.',
+        AppLang.english => 'Could not open link.',
+      };
+
+  String get noChannels => switch (lang) {
+        AppLang.badini => 'چ کەنال نەهاتنە بارکرن، ئینتەرنێتێ بپشکنە.',
+        AppLang.sorani => 'هیچ کەناڵێک نەدۆزرایەوە، ئینتەرنێت بپشکنە.',
+        AppLang.arabic => 'لم يتم تحميل القنوات، تحقق من الإنترنت.',
+        AppLang.english => 'No channels loaded. Check your connection.',
+      };
+
+  String get streamError => switch (lang) {
+        AppLang.badini => 'ئاریشەیەک ل پەخشێ ڤی کەنالی هەبوو',
+        AppLang.sorani => 'کێشەیەک لە پەخشی ئەم کەناڵەدا هەبوو',
+        AppLang.arabic => 'حدث خطأ أثناء تشغيل هذه القناة',
+        AppLang.english => 'Error playing this channel',
       };
 }
 
@@ -73,34 +173,67 @@ class ChannelItem {
     required this.server1Url,
     required this.server2Url,
   });
+
+  ChannelItem copyWithServer2(String url) => ChannelItem(
+        name: name,
+        logoUrl: logoUrl,
+        server1Url: server1Url,
+        server2Url: url,
+      );
 }
 
-Future<List<ChannelItem>> parseM3uFromUrl(String m3uUrl) async {
-  try {
-    final res = await http.get(Uri.parse(m3uUrl));
-    if (res.statusCode != 200) return [];
-    final lines = res.body.split('\n');
-    final List<ChannelItem> list = [];
-    String currentName = 'Channel';
-    String currentLogo = '';
+List<ChannelItem> parseM3uContent(String content) {
+  final lines = content.split(RegExp(r'\r?\n'));
+  final Map<String, ChannelItem> byName = {};
+  final List<ChannelItem> ordered = [];
 
-    for (var raw in lines) {
-      final line = raw.trim();
-      if (line.startsWith('#EXTINF:')) {
-        final nameMatch = RegExp(r',(.+)$').firstMatch(line);
-        if (nameMatch != null) currentName = nameMatch.group(1)!.trim();
-        final logoMatch = RegExp(r'tvg-logo="([^"]*)"').firstMatch(line);
-        currentLogo = logoMatch?.group(1) ?? '';
-      } else if (line.isNotEmpty && !line.startsWith('#')) {
-        list.add(ChannelItem(
+  String currentName = 'Channel';
+  String currentLogo = '';
+
+  for (var raw in lines) {
+    final line = raw.trim();
+    if (line.isEmpty) continue;
+
+    if (line.startsWith('#EXTINF:')) {
+      final nameMatch = RegExp(r',(.+)$').firstMatch(line);
+      if (nameMatch != null) currentName = nameMatch.group(1)!.trim();
+
+      final logoMatch =
+          RegExp(r'''(?:tvg-logo|logo)=["']([^"']*)["']''').firstMatch(line);
+      currentLogo = logoMatch?.group(1)?.trim() ?? '';
+    } else if (!line.startsWith('#')) {
+      final key = currentName.toLowerCase();
+      if (byName.containsKey(key)) {
+        final existing = byName[key]!;
+        if (existing.server2Url == existing.server1Url &&
+            existing.server1Url != line) {
+          final updated = existing.copyWithServer2(line);
+          byName[key] = updated;
+          final idx = ordered.indexWhere((e) => e.name.toLowerCase() == key);
+          if (idx != -1) ordered[idx] = updated;
+        }
+      } else {
+        final item = ChannelItem(
           name: currentName,
           logoUrl: currentLogo,
           server1Url: line,
           server2Url: line,
-        ));
+        );
+        byName[key] = item;
+        ordered.add(item);
       }
     }
-    return list;
+  }
+  return ordered;
+}
+
+Future<List<ChannelItem>> parseM3uFromUrl(String m3uUrl) async {
+  try {
+    final res = await http
+        .get(Uri.parse(m3uUrl))
+        .timeout(const Duration(seconds: 15));
+    if (res.statusCode != 200) return [];
+    return parseM3uContent(res.body);
   } catch (_) {
     return [];
   }
@@ -368,38 +501,17 @@ class HomeChannelsTab extends StatefulWidget {
 
 class _HomeChannelsTabState extends State<HomeChannelsTab> {
   String _query = '';
-  bool _loading = false;
+  bool _loading = true;
 
-  // لینکی فایلێ m3u لێرە دابنێ
-  final String _m3uPlaylistUrl = '';
+  static const String _m3uPlaylistUrl =
+      'https://raw.githubusercontent.com/kurdishiptvchannels/Playlistv/refs/heads/main/iptv.m3u';
 
-  List<ChannelItem> _channels = const [
-    ChannelItem(
-      name: 'RUDAW TV HD',
-      logoUrl: '',
-      server1Url: 'https://example.com/rudaw_s1.m3u8',
-      server2Url: 'https://example.com/rudaw_s2.m3u8',
-    ),
-    ChannelItem(
-      name: 'AVA TV HD',
-      logoUrl: '',
-      server1Url: 'https://example.com/ava_s1.m3u8',
-      server2Url: 'https://example.com/ava_s2.m3u8',
-    ),
-    ChannelItem(
-      name: 'KURDISTAN24 TV HD',
-      logoUrl: '',
-      server1Url: 'https://example.com/k24_s1.m3u8',
-      server2Url: 'https://example.com/k24_s2.m3u8',
-    ),
-  ];
+  List<ChannelItem> _channels = const [];
 
   @override
   void initState() {
     super.initState();
-    if (_m3uPlaylistUrl.isNotEmpty) {
-      _loadFromM3u();
-    }
+    _loadFromM3u();
   }
 
   Future<void> _loadFromM3u() async {
@@ -407,7 +519,7 @@ class _HomeChannelsTabState extends State<HomeChannelsTab> {
     final loaded = await parseM3uFromUrl(_m3uPlaylistUrl);
     if (!mounted) return;
     setState(() {
-      if (loaded.isNotEmpty) _channels = loaded;
+      _channels = loaded;
       _loading = false;
     });
   }
@@ -446,6 +558,10 @@ class _HomeChannelsTabState extends State<HomeChannelsTab> {
                   ),
                 ),
               ),
+              IconButton(
+                onPressed: _loadFromM3u,
+                icon: const Icon(Icons.refresh, color: Colors.white),
+              ),
             ],
           ),
         ),
@@ -454,82 +570,100 @@ class _HomeChannelsTabState extends State<HomeChannelsTab> {
           child: _loading
               ? const Center(
                   child: CircularProgressIndicator(color: Colors.white))
-              : GridView.builder(
-                  padding: const EdgeInsets.all(14),
-                  gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
-                    crossAxisCount: 3,
-                    crossAxisSpacing: 12,
-                    mainAxisSpacing: 16,
-                    childAspectRatio: 0.78,
-                  ),
-                  itemCount: filtered.length,
-                  itemBuilder: (context, i) {
-                    final ch = filtered[i];
-                    return GestureDetector(
-                      onTap: () {
-                        Navigator.push(
-                          context,
-                          MaterialPageRoute(
-                            builder: (_) => LandscapePlayerScreen(
-                              channels: filtered,
-                              initialIndex: i,
-                            ),
-                          ),
-                        );
-                      },
-                      child: Column(
-                        children: [
-                          Expanded(
-                            child: Container(
-                              decoration: BoxDecoration(
-                                borderRadius: BorderRadius.circular(24),
-                                border: Border.all(
-                                    color: Colors.blueAccent, width: 3),
+              : filtered.isEmpty
+                  ? Center(
+                      child: Padding(
+                        padding: const EdgeInsets.all(24),
+                        child: Text(
+                          widget.strings.noChannels,
+                          textAlign: TextAlign.center,
+                          style: const TextStyle(
+                              color: Colors.white70, fontSize: 16),
+                        ),
+                      ),
+                    )
+                  : GridView.builder(
+                      padding: const EdgeInsets.all(14),
+                      gridDelegate:
+                          const SliverGridDelegateWithFixedCrossAxisCount(
+                        crossAxisCount: 3,
+                        crossAxisSpacing: 12,
+                        mainAxisSpacing: 16,
+                        childAspectRatio: 0.78,
+                      ),
+                      itemCount: filtered.length,
+                      itemBuilder: (context, i) {
+                        final ch = filtered[i];
+                        return GestureDetector(
+                          onTap: () {
+                            Navigator.push(
+                              context,
+                              MaterialPageRoute(
+                                builder: (_) => LandscapePlayerScreen(
+                                  channels: filtered,
+                                  initialIndex: i,
+                                  strings: widget.strings,
+                                ),
                               ),
-                              child: Center(
-                                child: ch.logoUrl.isNotEmpty
-                                    ? ClipRRect(
-                                        borderRadius: BorderRadius.circular(20),
-                                        child: Image.network(
-                                          ch.logoUrl,
-                                          fit: BoxFit.contain,
-                                          errorBuilder: (_, __, ___) => Text(
+                            );
+                          },
+                          child: Column(
+                            children: [
+                              Expanded(
+                                child: Container(
+                                  decoration: BoxDecoration(
+                                    borderRadius: BorderRadius.circular(24),
+                                    border: Border.all(
+                                        color: Colors.blueAccent, width: 3),
+                                  ),
+                                  child: Center(
+                                    child: ch.logoUrl.isNotEmpty
+                                        ? ClipRRect(
+                                            borderRadius:
+                                                BorderRadius.circular(20),
+                                            child: Image.network(
+                                              ch.logoUrl,
+                                              fit: BoxFit.contain,
+                                              errorBuilder: (_, __, ___) =>
+                                                  Text(
+                                                ch.name.split(' ').first,
+                                                textAlign: TextAlign.center,
+                                                style: const TextStyle(
+                                                  color: Colors.white,
+                                                  fontWeight: FontWeight.bold,
+                                                  fontSize: 15,
+                                                ),
+                                              ),
+                                            ),
+                                          )
+                                        : Text(
                                             ch.name.split(' ').first,
+                                            textAlign: TextAlign.center,
                                             style: const TextStyle(
                                               color: Colors.white,
                                               fontWeight: FontWeight.bold,
                                               fontSize: 16,
                                             ),
                                           ),
-                                        ),
-                                      )
-                                    : Text(
-                                        ch.name.split(' ').first,
-                                        style: const TextStyle(
-                                          color: Colors.white,
-                                          fontWeight: FontWeight.bold,
-                                          fontSize: 18,
-                                        ),
-                                      ),
+                                  ),
+                                ),
                               ),
-                            ),
+                              const SizedBox(height: 6),
+                              Text(
+                                ch.name,
+                                maxLines: 1,
+                                overflow: TextOverflow.ellipsis,
+                                style: const TextStyle(
+                                  color: Colors.white,
+                                  fontWeight: FontWeight.w700,
+                                  fontSize: 12,
+                                ),
+                              ),
+                            ],
                           ),
-                          const SizedBox(height: 6),
-                          Text(
-                            ch.name,
-                            maxLines: 1,
-                            overflow: TextOverflow.ellipsis,
-                            style: const TextStyle(
-                              color: Colors.white,
-                              fontWeight: FontWeight.w700,
-                              fontSize: 12,
-                            ),
-                          ),
-                        ],
-                      ),
-                    );
-                  },
-                ),
+                        );
+                      },
+                    ),
         ),
       ],
     );
@@ -539,11 +673,13 @@ class _HomeChannelsTabState extends State<HomeChannelsTab> {
 class LandscapePlayerScreen extends StatefulWidget {
   final List<ChannelItem> channels;
   final int initialIndex;
+  final AppStrings strings;
 
   const LandscapePlayerScreen({
     super.key,
     required this.channels,
     required this.initialIndex,
+    required this.strings,
   });
 
   @override
@@ -614,9 +750,9 @@ class _LandscapePlayerScreenState extends State<LandscapePlayerScreen> {
         children: [
           Center(
             child: _hasError
-                ? const Text(
-                    'ئاریشەیەک ل پەخشێ ڤی کەنالی هەبوو',
-                    style: TextStyle(color: Colors.white, fontSize: 18),
+                ? Text(
+                    widget.strings.streamError,
+                    style: const TextStyle(color: Colors.white, fontSize: 18),
                   )
                 : _controller.value.isInitialized
                     ? AspectRatio(
@@ -731,10 +867,17 @@ class SettingsTab extends StatelessWidget {
     required this.onChangeLang,
   });
 
-  Future<void> _openUrl(String url) async {
+  Future<void> _openUrl(BuildContext context, String url) async {
     final uri = Uri.parse(url);
-    if (await canLaunchUrl(uri)) {
-      await launchUrl(uri, mode: LaunchMode.externalApplication);
+    try {
+      final ok = await launchUrl(uri, mode: LaunchMode.externalApplication);
+      if (!ok && context.mounted) {
+        _showInfoDialog(context, strings.website, url, copyValue: url);
+      }
+    } catch (_) {
+      if (context.mounted) {
+        _showInfoDialog(context, strings.openFailed, url, copyValue: url);
+      }
     }
   }
 
@@ -756,14 +899,14 @@ class SettingsTab extends StatelessWidget {
         Row(
           children: [
             Expanded(
-              child: _settingBtn('WEBSITE', Icons.public, () {
-                _openUrl('http://kurdistaniptv.netlify.app');
+              child: _settingBtn(strings.website, Icons.public, () {
+                _openUrl(context, 'https://kurdistaniptv.netlify.app');
               }),
             ),
             const SizedBox(width: 14),
             Expanded(
-              child: _settingBtn('ABOUT US', Icons.info, () {
-                _showInfoDialog(context, 'ABOUT US', strings.aboutDesc);
+              child: _settingBtn(strings.aboutUs, Icons.info, () {
+                _showInfoDialog(context, strings.aboutUs, strings.aboutDesc);
               }),
             ),
           ],
@@ -772,33 +915,22 @@ class SettingsTab extends StatelessWidget {
         Row(
           children: [
             Expanded(
-              child: _settingBtn('CONTACT US', Icons.email, () {
-                _openUrl('mailto:kurdistaniptv0@gmail.com');
+              child: _settingBtn(strings.contactUs, Icons.email, () {
+                _openUrl(context, 'mailto:kurdistaniptv0@gmail.com');
               }),
             ),
             const SizedBox(width: 14),
             Expanded(
-              child: _settingBtn('VERSION', Icons.build, () {
-                _showInfoDialog(
-                  context,
-                  'VERSION APP',
-                  'UPDATE HERE!\nhttp://kurdistaniptv.netlify.app',
-                );
+              child: _settingBtn(strings.version, Icons.build, () {
+                _showInfoDialog(context, strings.version, strings.versionBody,
+                    copyValue: 'https://kurdistaniptv.netlify.app');
               }),
             ),
           ],
         ),
         const SizedBox(height: 24),
-        _settingBtn('SOCIAL MEDIA', Icons.smartphone, () {
-          _showInfoDialog(
-            context,
-            'SOCIAL MEDIA',
-            'Facebook: Kurdistan Iptv\n'
-                'Instagram: kurdistaniptv1\n'
-                'WhatsApp: kurdistaniptv1\n'
-                'TikTok: kurdistaniptv1\n'
-                'Telegram: kurdistaniptv1',
-          );
+        _settingBtn(strings.socialMedia, Icons.smartphone, () {
+          _showInfoDialog(context, strings.socialMedia, strings.socialBody);
         }),
       ],
     );
@@ -827,15 +959,19 @@ class SettingsTab extends StatelessWidget {
         child: Row(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            Text(
-              title,
-              style: const TextStyle(
-                color: Colors.white,
-                fontSize: 18,
-                fontWeight: FontWeight.w700,
+            Flexible(
+              child: Text(
+                title,
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+                style: const TextStyle(
+                  color: Colors.white,
+                  fontSize: 16,
+                  fontWeight: FontWeight.w700,
+                ),
               ),
             ),
-            const SizedBox(width: 12),
+            const SizedBox(width: 10),
             Icon(icon, color: Colors.lightBlueAccent),
           ],
         ),
@@ -843,7 +979,12 @@ class SettingsTab extends StatelessWidget {
     );
   }
 
-  void _showInfoDialog(BuildContext context, String title, String body) {
+  void _showInfoDialog(
+    BuildContext context,
+    String title,
+    String body, {
+    String? copyValue,
+  }) {
     showDialog(
       context: context,
       builder: (_) => AlertDialog(
@@ -851,6 +992,18 @@ class SettingsTab extends StatelessWidget {
         title: Text(title, style: const TextStyle(color: Colors.white)),
         content: Text(body, style: const TextStyle(color: Colors.white70)),
         actions: [
+          if (copyValue != null)
+            TextButton(
+              onPressed: () {
+                Clipboard.setData(ClipboardData(text: copyValue));
+                Navigator.pop(context);
+                ScaffoldMessenger.of(context).showSnackBar(
+                  SnackBar(content: Text(strings.copied)),
+                );
+              },
+              child: Text(strings.copy,
+                  style: const TextStyle(color: Colors.lightBlueAccent)),
+            ),
           TextButton(
             onPressed: () => Navigator.pop(context),
             child:
