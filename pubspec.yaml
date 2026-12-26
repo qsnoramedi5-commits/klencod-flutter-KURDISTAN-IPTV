@@ -1,8 +1,7 @@
 name: kurdistan_iptv
-description: "KURDISTAN IPTV live television streaming application."
+description: KURDISTAN IPTV live streaming application.
 publish_to: 'none'
-
-version: 3.0.0+3
+version: 1.0.0+1
 
 environment:
   sdk: '>=3.0.0 <4.0.0'
@@ -10,14 +9,18 @@ environment:
 dependencies:
   flutter:
     sdk: flutter
-  video_player: ^2.8.2
-  chewie: ^1.8.0
-  url_launcher: ^6.2.5
+  flutter_localizations:
+    sdk: flutter
+  video_player: ^2.9.2
+  url_launcher: ^6.3.1
+  http: ^1.2.2
 
 dev_dependencies:
   flutter_test:
     sdk: flutter
-  flutter_lints: ^3.0.0
+  flutter_lints: ^4.0.0
 
 flutter:
   uses-material-design: true
+  assets:
+    - assets/logo.png
