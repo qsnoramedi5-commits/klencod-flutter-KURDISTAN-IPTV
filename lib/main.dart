@@ -239,24 +239,42 @@ class BrandLogo extends StatelessWidget {
     return Column(
       mainAxisSize: MainAxisSize.min,
       children: [
-        Image.asset(
-          'assets/logo.png',
-          width: size,
-          height: size * 0.75,
-          fit: BoxFit.contain,
-          errorBuilder: (_, __, ___) => Icon(
-            Icons.live_tv_rounded,
-            size: size * 0.65,
-            color: Colors.lightBlueAccent,
+        Container(
+          width: size * 0.85,
+          height: size * 0.65,
+          decoration: BoxDecoration(
+            borderRadius: BorderRadius.circular(size * 0.16),
+            gradient: const LinearGradient(
+              colors: [Color(0xFF00B4DB), Color(0xFF0052D4)],
+              begin: Alignment.topLeft,
+              end: Alignment.bottomRight,
+            ),
+            boxShadow: [
+              BoxShadow(
+                color: const Color(0xFF00B4DB).withValues(alpha: 0.45),
+                blurRadius: 18,
+                spreadRadius: 2,
+              ),
+            ],
+            border: Border.all(color: Colors.white, width: 2.5),
+          ),
+          child: Center(
+            child: Icon(
+              Icons.live_tv_rounded,
+              size: size * 0.42,
+              color: Colors.white,
+            ),
           ),
         ),
-        const Text(
+        SizedBox(height: size * 0.08),
+        Text(
           'KURDISTAN IPTV',
           style: TextStyle(
             color: Colors.white,
-            fontWeight: FontWeight.w800,
+            fontWeight: FontWeight.w900,
             fontStyle: FontStyle.italic,
-            fontSize: 12,
+            fontSize: (size * 0.13).clamp(11.0, 20.0),
+            letterSpacing: 0.8,
           ),
         ),
       ],
@@ -352,7 +370,7 @@ class _HomeChannelsTabState extends State<HomeChannelsTab> {
   String _query = '';
   bool _loading = false;
 
-  // لینکێ فایلێ خۆ یێ m3u ل ڤێرێ بدانە
+  // لینکی فایلێ m3u لێرە دابنێ
   final String _m3uPlaylistUrl = '';
 
   List<ChannelItem> _channels = const [
@@ -577,8 +595,7 @@ class _LandscapePlayerScreenState extends State<LandscapePlayerScreen> {
   Future<void> _switchServer(int serverNum) async {
     setState(() => _activeServer = serverNum);
     await _controller.dispose();
-    final url =
-        serverNum == 1 ? _channel.server1Url : _channel.server2Url;
+    final url = serverNum == 1 ? _channel.server1Url : _channel.server2Url;
     await _initPlayer(url);
   }
 
@@ -804,8 +821,8 @@ class SettingsTab extends StatelessWidget {
         padding: const EdgeInsets.symmetric(horizontal: 18),
         decoration: BoxDecoration(
           borderRadius: BorderRadius.circular(36),
-          border:
-              Border.all(color: Colors.blueAccent.withOpacity(0.5), width: 2),
+          border: Border.all(
+              color: Colors.blueAccent.withValues(alpha: 0.5), width: 2),
         ),
         child: Row(
           mainAxisAlignment: MainAxisAlignment.center,
