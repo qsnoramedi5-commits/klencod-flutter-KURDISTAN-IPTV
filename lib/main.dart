@@ -22,6 +22,13 @@ class AppStrings {
   bool get isRtl =>
       lang == AppLang.badini || lang == AppLang.sorani || lang == AppLang.arabic;
 
+  String get langLabel => switch (lang) {
+        AppLang.badini => 'بادینی',
+        AppLang.sorani => 'سۆرانی',
+        AppLang.arabic => 'عربي',
+        AppLang.english => 'English',
+      };
+
   String get start => switch (lang) {
         AppLang.badini => 'دەستپێکرن',
         AppLang.sorani => 'دەستپێکردن',
@@ -48,6 +55,13 @@ class AppStrings {
         AppLang.sorani => 'ڕێکخستن',
         AppLang.arabic => 'الإعدادات',
         AppLang.english => 'Settings',
+      };
+
+  String get languageSection => switch (lang) {
+        AppLang.badini => 'زمانێ ئەپی',
+        AppLang.sorani => 'زمانی ئەپ',
+        AppLang.arabic => 'لغة التطبيق',
+        AppLang.english => 'App Language',
       };
 
   String get website => switch (lang) {
@@ -504,7 +518,7 @@ class _HomeChannelsTabState extends State<HomeChannelsTab> {
   bool _loading = true;
 
   static const String _m3uPlaylistUrl =
-      'https://raw.githubusercontent.com/kurdishiptvchannels/Playlistv/refs/heads/main/iptv.m3u';
+      'https://raw.githubusercontent.com/kurdishiptvchannels/kurdishtv_channels/refs/heads/main/KURDI%20IPTV.m3u';
 
   List<ChannelItem> _channels = const [];
 
@@ -886,16 +900,56 @@ class SettingsTab extends StatelessWidget {
     return ListView(
       padding: const EdgeInsets.all(20),
       children: [
-        Wrap(
-          spacing: 8,
-          children: [
-            _langChip('بادینی', AppLang.badini),
-            _langChip('سۆرانی', AppLang.sorani),
-            _langChip('عربي', AppLang.arabic),
-            _langChip('English', AppLang.english),
-          ],
+        Container(
+          padding: const EdgeInsets.all(16),
+          decoration: BoxDecoration(
+            borderRadius: BorderRadius.circular(28),
+            gradient: LinearGradient(
+              colors: [
+                const Color(0xFF15198A).withValues(alpha: 0.9),
+                const Color(0xFF0E1164).withValues(alpha: 0.95),
+              ],
+            ),
+            border: Border.all(
+                color: Colors.lightBlueAccent.withValues(alpha: 0.45),
+                width: 1.5),
+          ),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Row(
+                children: [
+                  const Icon(Icons.translate, color: Colors.lightBlueAccent),
+                  const SizedBox(width: 8),
+                  Text(
+                    strings.languageSection,
+                    style: const TextStyle(
+                      color: Colors.white,
+                      fontSize: 17,
+                      fontWeight: FontWeight.bold,
+                    ),
+                  ),
+                ],
+              ),
+              const SizedBox(height: 14),
+              GridView.count(
+                crossAxisCount: 2,
+                shrinkWrap: true,
+                physics: const NeverScrollableScrollPhysics(),
+                mainAxisSpacing: 10,
+                crossAxisSpacing: 10,
+                childAspectRatio: 3.1,
+                children: [
+                  _langCard('بادینی', AppLang.badini),
+                  _langCard('سۆرانی', AppLang.sorani),
+                  _langCard('عربي', AppLang.arabic),
+                  _langCard('English', AppLang.english),
+                ],
+              ),
+            ],
+          ),
         ),
-        const SizedBox(height: 28),
+        const SizedBox(height: 24),
         Row(
           children: [
             Expanded(
@@ -911,7 +965,7 @@ class SettingsTab extends StatelessWidget {
             ),
           ],
         ),
-        const SizedBox(height: 24),
+        const SizedBox(height: 18),
         Row(
           children: [
             Expanded(
@@ -928,7 +982,7 @@ class SettingsTab extends StatelessWidget {
             ),
           ],
         ),
-        const SizedBox(height: 24),
+        const SizedBox(height: 18),
         _settingBtn(strings.socialMedia, Icons.smartphone, () {
           _showInfoDialog(context, strings.socialMedia, strings.socialBody);
         }),
@@ -936,25 +990,67 @@ class SettingsTab extends StatelessWidget {
     );
   }
 
-  Widget _langChip(String label, AppLang target) {
+  Widget _langCard(String label, AppLang target) {
     final active = lang == target;
-    return ChoiceChip(
-      label: Text(label),
-      selected: active,
-      onSelected: (_) => onChangeLang(target),
+    return InkWell(
+      borderRadius: BorderRadius.circular(20),
+      onTap: () => onChangeLang(target),
+      child: AnimatedContainer(
+        duration: const Duration(milliseconds: 180),
+        padding: const EdgeInsets.symmetric(horizontal: 14),
+        decoration: BoxDecoration(
+          borderRadius: BorderRadius.circular(20),
+          gradient: active
+              ? const LinearGradient(
+                  colors: [Color(0xFF00B4DB), Color(0xFF0052D4)],
+                )
+              : null,
+          color: active ? null : Colors.white.withValues(alpha: 0.06),
+          border: Border.all(
+            color: active
+                ? Colors.white
+                : Colors.blueAccent.withValues(alpha: 0.45),
+            width: active ? 2 : 1.5,
+          ),
+        ),
+        child: Row(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            if (active) ...[
+              const Icon(Icons.check_circle, color: Colors.white, size: 18),
+              const SizedBox(width: 6),
+            ],
+            Text(
+              label,
+              style: TextStyle(
+                color: Colors.white,
+                fontSize: 15,
+                fontWeight: active ? FontWeight.w800 : FontWeight.w600,
+              ),
+            ),
+          ],
+        ),
+      ),
     );
   }
 
   Widget _settingBtn(String title, IconData icon, VoidCallback onTap) {
     return InkWell(
+      borderRadius: BorderRadius.circular(36),
       onTap: onTap,
       child: Container(
         height: 82,
         padding: const EdgeInsets.symmetric(horizontal: 18),
         decoration: BoxDecoration(
           borderRadius: BorderRadius.circular(36),
+          gradient: LinearGradient(
+            colors: [
+              const Color(0xFF141B8A).withValues(alpha: 0.7),
+              const Color(0xFF090D52).withValues(alpha: 0.9),
+            ],
+          ),
           border: Border.all(
-              color: Colors.blueAccent.withValues(alpha: 0.5), width: 2),
+              color: Colors.blueAccent.withValues(alpha: 0.6), width: 2),
         ),
         child: Row(
           mainAxisAlignment: MainAxisAlignment.center,
@@ -989,6 +1085,10 @@ class SettingsTab extends StatelessWidget {
       context: context,
       builder: (_) => AlertDialog(
         backgroundColor: const Color(0xFF0A0A6E),
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(24),
+          side: BorderSide(color: Colors.lightBlueAccent.withValues(alpha: 0.5)),
+        ),
         title: Text(title, style: const TextStyle(color: Colors.white)),
         content: Text(body, style: const TextStyle(color: Colors.white70)),
         actions: [
